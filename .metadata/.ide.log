@@ -1,38 +1,725 @@
-2026-03-10 01:46:53,588 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 874406704 Bytes (1073741824)
-2026-03-10 01:46:54,770 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:46:54,771 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:46:55,615 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:46:55,616 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:46:56,798 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:46:56,799 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:46:57,641 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:46:57,641 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:46:58,533 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:46:58,534 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:46:59,524 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:46:59,524 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:00,560 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:00,561 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:01,556 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:01,557 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:02,671 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:02,672 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:03,726 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:03,727 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:04,547 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:04,552 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:05,529 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:05,529 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:06,532 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:06,533 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:07,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:07,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:08,615 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:08,615 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:09,573 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:09,573 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:10,569 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:10,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:11,528 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
-2026-03-10 01:47:11,528 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
-2026-03-10 01:47:12,676 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:37:57,537 [INFO] Activator:176 - 
+
+
+2026-04-02 13:37:57,542 [INFO] Activator:177 - !SESSION log4j initialized
+2026-04-02 13:38:03,879 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 
+2026-04-02 13:38:09,126 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659
+2026-04-02 13:38:09,151 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/mcu/
+2026-04-02 13:38:09,152 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/boardmanager/
+2026-04-02 13:38:09,153 [WARN] ApiDb:259 - Overriding images path with different value:  => C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/mcufinder/images/
+2026-04-02 13:38:09,163 [INFO] ApiDb:250 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/
+2026-04-02 13:38:09,164 [INFO] DbMcusAds:125 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/
+2026-04-02 13:38:09,166 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/cs/
+2026-04-02 13:38:09,304 [INFO] RulesReader:64 - Compatibility file has been processed (317 Rules)
+2026-04-02 13:38:09,391 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/mcu/
+2026-04-02 13:38:09,391 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/boardmanager/
+2026-04-02 13:38:09,391 [INFO] ApiDb:261 - Set plugin images path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/mcufinder/images/
+2026-04-02 13:38:09,392 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,392 [INFO] ApiDb:250 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/
+2026-04-02 13:38:09,392 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,392 [INFO] DbMcusAds:125 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/
+2026-04-02 13:38:09,392 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,392 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,392 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/cs/
+2026-04-02 13:38:09,495 [INFO] MainPanel:274 - HeapMemory: 268435456
+2026-04-02 13:38:09,646 [INFO] DbMcusXml:78 - Set database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/mcu/
+2026-04-02 13:38:09,646 [INFO] ApiDb:274 - Set plugin database path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/boardmanager/
+2026-04-02 13:38:09,646 [INFO] ApiDb:261 - Set plugin images path to: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\/plugins/mcufinder/images/
+2026-04-02 13:38:09,647 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,647 [INFO] ApiDb:250 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/
+2026-04-02 13:38:09,647 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,648 [INFO] DbMcusAds:125 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/
+2026-04-02 13:38:09,648 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,648 [WARN] DbFile:41 - Overriding database path with different value: C:\Users\AWAN\.stmcufinder\plugins\mcufinder/ => C:\Users\AWAN\.stmcufinder\plugins\mcufinder
+2026-04-02 13:38:09,648 [INFO] CrossReferenceDbSqlite:203 - Set database path to: C:\Users\AWAN\.stmcufinder\plugins\mcufinder//mcu/cs/
+2026-04-02 13:38:09,668 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659
+2026-04-02 13:38:09,669 [INFO] PluginManage:196 - Search for loadable plugins [exclusion list=, ]
+2026-04-02 13:38:09,670 [INFO] PluginManage:310 - Check plugin analytics
+2026-04-02 13:38:09,893 [INFO] AnalyticsPlugin:253 - Accepted Software Licenses: 
+2026-04-02 13:38:09,894 [INFO] AnalyticsPlugin:255 - Accepted CMSIS Pack Licenses: 
+2026-04-02 13:38:09,894 [INFO] AnalyticsPlugin:257 - Accepted Firmware Licenses: FW.C0.1.4.0,FW.L4.1.18.0,FW.H7.1.12.0
+2026-04-02 13:38:09,899 [INFO] PluginManage:359 - Loaded plugin analytics (category:tool,tabindex:-1)
+2026-04-02 13:38:09,899 [INFO] PluginManage:310 - Check plugin cadmodel
+2026-04-02 13:38:09,907 [INFO] CADModel:105 - Init CAD model plugin
+2026-04-02 13:38:09,907 [INFO] PluginManage:359 - Loaded plugin cadmodel (category:power,tabindex:5)
+2026-04-02 13:38:09,907 [INFO] PluginManage:310 - Check plugin clock
+2026-04-02 13:38:09,921 [INFO] PluginManage:359 - Loaded plugin clock (category:base,tabindex:2)
+2026-04-02 13:38:09,922 [INFO] PluginManage:310 - Check plugin ddr
+2026-04-02 13:38:09,925 [INFO] PluginManage:359 - Loaded plugin ddr (category:tool,tabindex:6)
+2026-04-02 13:38:09,925 [INFO] PluginManage:310 - Check plugin filemanager
+2026-04-02 13:38:10,086 [INFO] PluginManage:359 - Loaded plugin filemanager (category:base,tabindex:10)
+2026-04-02 13:38:10,086 [INFO] PluginManage:310 - Check plugin ipmanager
+2026-04-02 13:38:10,094 [INFO] PluginManage:359 - Loaded plugin ipmanager (category:base,tabindex:5)
+2026-04-02 13:38:10,094 [INFO] PluginManage:310 - Check plugin lpbam
+2026-04-02 13:38:10,107 [INFO] PluginManage:359 - Loaded plugin lpbam (category:base,tabindex:0)
+2026-04-02 13:38:10,108 [INFO] PluginManage:310 - Check plugin memorymap
+2026-04-02 13:38:10,130 [INFO] PluginManage:359 - Loaded plugin memorymap (category:base,tabindex:4)
+2026-04-02 13:38:10,131 [INFO] PluginManage:310 - Check plugin pinoutandconfiguration
+2026-04-02 13:38:10,143 [INFO] PluginManage:359 - Loaded plugin pinoutandconfiguration (category:base,tabindex:1)
+2026-04-02 13:38:10,143 [INFO] PluginManage:310 - Check plugin pinoutconfig
+2026-04-02 13:38:10,262 [WARN] SupportedApi:132 - Cannot load RTOS API schema: s4s-elt-must-match.1: The content of 'definitions' must match (annotation?, (simpleType | complexType)?, (unique | key | keyref)*)). A problem was found starting at: attribute.
+2026-04-02 13:38:10,485 [INFO] PluginManage:359 - Loaded plugin pinoutconfig (category:base,tabindex:0)
+2026-04-02 13:38:10,485 [INFO] PluginManage:310 - Check plugin power
+2026-04-02 13:38:10,501 [INFO] PluginManage:359 - Loaded plugin power (category:power,tabindex:4)
+2026-04-02 13:38:10,501 [INFO] PluginManage:310 - Check plugin projectmanager
+2026-04-02 13:38:10,518 [INFO] PluginManage:359 - Loaded plugin projectmanager (category:projectmanager,tabindex:4)
+2026-04-02 13:38:10,518 [INFO] PluginManage:310 - Check plugin rif
+2026-04-02 13:38:10,532 [INFO] PluginManage:359 - Loaded plugin rif (category:base,tabindex:3)
+2026-04-02 13:38:10,533 [INFO] PluginManage:310 - Check plugin thirdparty
+2026-04-02 13:38:10,740 [INFO] PluginManage:359 - Loaded plugin thirdparty (category:base,tabindex:-1)
+2026-04-02 13:38:10,740 [WARN] IntegrityCheckThread:84 - waiting for thirdparty lock release [integrity check]
+2026-04-02 13:38:10,740 [INFO] IntegrityCheckThread:86 - entering critical section [integrity check]
+2026-04-02 13:38:10,740 [INFO] PluginManage:310 - Check plugin tools
+2026-04-02 13:38:10,741 [INFO] ThirdPartyUpdaterWithRetryManager:70 - Updater plugin not ready yet. [1/15]
+2026-04-02 13:38:10,746 [INFO] PluginManage:359 - Loaded plugin tools (category:base,tabindex:7)
+2026-04-02 13:38:10,746 [INFO] PluginManage:310 - Check plugin tutovideos
+2026-04-02 13:38:10,996 [INFO] PluginManage:359 - Loaded plugin tutovideos (category:base,tabindex:-1)
+2026-04-02 13:38:10,997 [INFO] PluginManage:310 - Check plugin updater
+2026-04-02 13:38:11,025 [INFO] PluginManage:359 - Loaded plugin updater (category:base,tabindex:12)
+2026-04-02 13:38:11,025 [INFO] PluginManage:310 - Check plugin userauth
+2026-04-02 13:38:11,030 [INFO] UserAuth:118 - Init User Auth plugin
+2026-04-02 13:38:11,031 [INFO] PluginManage:359 - Loaded plugin userauth (category:base,tabindex:14)
+2026-04-02 13:38:11,032 [INFO] PluginManage:283 - PluginManage : Loaded plugins [18]
+2026-04-02 13:38:11,272 [INFO] PinOutPanel:1589 - setPackage(No Configuration,No Configuration)
+2026-04-02 13:38:11,380 [INFO] CADModel:165 - CPN selected for project level
+2026-04-02 13:38:11,381 [INFO] CADModel:114 - Register for checkConnection events
+2026-04-02 13:38:11,411 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,412 [INFO] PluginManager:220 - loadIPPluginJar : add adc
+2026-04-02 13:38:11,417 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,418 [INFO] PluginManager:220 - loadIPPluginJar : add aes
+2026-04-02 13:38:11,422 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,422 [INFO] PluginManager:220 - loadIPPluginJar : add can
+2026-04-02 13:38:11,425 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,425 [INFO] PluginManager:220 - loadIPPluginJar : add comp
+2026-04-02 13:38:11,428 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,428 [INFO] PluginManager:220 - loadIPPluginJar : add cryp
+2026-04-02 13:38:11,433 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,433 [INFO] PluginManager:220 - loadIPPluginJar : add ddr_ctrl_phy
+2026-04-02 13:38:11,437 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,437 [INFO] PluginManager:220 - loadIPPluginJar : add dfsdm
+2026-04-02 13:38:11,445 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,446 [INFO] PluginManager:220 - loadIPPluginJar : add dma
+2026-04-02 13:38:11,451 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,451 [INFO] PluginManager:220 - loadIPPluginJar : add dma3
+2026-04-02 13:38:11,457 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,457 [INFO] PluginManager:220 - loadIPPluginJar : add extmemmanager
+2026-04-02 13:38:11,459 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,459 [INFO] PluginManager:220 - loadIPPluginJar : add fatfs
+2026-04-02 13:38:11,467 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,467 [INFO] PluginManager:220 - loadIPPluginJar : add fmc
+2026-04-02 13:38:11,477 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,477 [INFO] PluginManager:220 - loadIPPluginJar : add freertos
+2026-04-02 13:38:11,479 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,480 [INFO] PluginManager:220 - loadIPPluginJar : add genericplugin
+2026-04-02 13:38:11,483 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,484 [INFO] PluginManager:220 - loadIPPluginJar : add gfxmmu
+2026-04-02 13:38:11,490 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,490 [INFO] PluginManager:220 - loadIPPluginJar : add gic
+2026-04-02 13:38:11,497 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,498 [INFO] PluginManager:220 - loadIPPluginJar : add gpio
+2026-04-02 13:38:11,504 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,504 [INFO] PluginManager:220 - loadIPPluginJar : add gtzc
+2026-04-02 13:38:11,509 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,510 [INFO] PluginManager:220 - loadIPPluginJar : add hash
+2026-04-02 13:38:11,514 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,515 [INFO] PluginManager:220 - loadIPPluginJar : add i2c
+2026-04-02 13:38:11,519 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,519 [INFO] PluginManager:220 - loadIPPluginJar : add i2s
+2026-04-02 13:38:11,525 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,525 [INFO] PluginManager:220 - loadIPPluginJar : add i3c
+2026-04-02 13:38:11,532 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,532 [INFO] PluginManager:220 - loadIPPluginJar : add ipddr
+2026-04-02 13:38:11,543 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,543 [INFO] PluginManager:220 - loadIPPluginJar : add linkedlist
+2026-04-02 13:38:11,549 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,549 [INFO] PluginManager:220 - loadIPPluginJar : add lorawan
+2026-04-02 13:38:11,552 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,552 [INFO] PluginManager:220 - loadIPPluginJar : add ltdc
+2026-04-02 13:38:11,561 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,561 [INFO] PluginManager:220 - loadIPPluginJar : add mdma
+2026-04-02 13:38:11,569 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,569 [INFO] PluginManager:220 - loadIPPluginJar : add nvic
+2026-04-02 13:38:11,573 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,574 [INFO] PluginManager:220 - loadIPPluginJar : add opamp
+2026-04-02 13:38:11,579 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,579 [INFO] PluginManager:220 - loadIPPluginJar : add openamp
+2026-04-02 13:38:11,584 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,584 [INFO] PluginManager:220 - loadIPPluginJar : add pdm2pcm
+2026-04-02 13:38:11,594 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,597 [INFO] PluginManager:220 - loadIPPluginJar : add plateformsettings
+2026-04-02 13:38:11,600 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,600 [INFO] PluginManager:220 - loadIPPluginJar : add quadspi
+2026-04-02 13:38:11,604 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,605 [INFO] PluginManager:220 - loadIPPluginJar : add radio
+2026-04-02 13:38:11,612 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,612 [INFO] PluginManager:220 - loadIPPluginJar : add resmgrutility
+2026-04-02 13:38:11,617 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,617 [INFO] PluginManager:220 - loadIPPluginJar : add sai
+2026-04-02 13:38:11,620 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,621 [INFO] PluginManager:220 - loadIPPluginJar : add spi
+2026-04-02 13:38:11,630 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,631 [INFO] PluginManager:220 - loadIPPluginJar : add stm32_wpan
+2026-04-02 13:38:11,634 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,634 [INFO] PluginManager:220 - loadIPPluginJar : add tim
+2026-04-02 13:38:11,639 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,639 [INFO] PluginManager:220 - loadIPPluginJar : add touchsensing
+2026-04-02 13:38:11,644 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,644 [INFO] PluginManager:220 - loadIPPluginJar : add tracer_emb
+2026-04-02 13:38:11,647 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,647 [INFO] PluginManager:220 - loadIPPluginJar : add ts
+2026-04-02 13:38:11,649 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,649 [INFO] PluginManager:220 - loadIPPluginJar : add tsc
+2026-04-02 13:38:11,651 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,651 [INFO] PluginManager:220 - loadIPPluginJar : add ucpd
+2026-04-02 13:38:11,654 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,654 [INFO] PluginManager:220 - loadIPPluginJar : add usart
+2026-04-02 13:38:11,658 [INFO] IPUIPlugin:80 - create IPUIPlugin
+2026-04-02 13:38:11,658 [INFO] PluginManager:220 - loadIPPluginJar : add usbx
+2026-04-02 13:38:11,789 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:11,831 [INFO] RulesReader:64 - Compatibility file has been processed (317 Rules)
+2026-04-02 13:38:11,844 [INFO] RulesReader:64 - Compatibility file has been processed (317 Rules)
+2026-04-02 13:38:11,854 [INFO] CADModel:165 - CPN selected for project level
+2026-04-02 13:38:11,854 [INFO] CADModel:114 - Register for checkConnection events
+2026-04-02 13:38:11,854 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:11,855 [ERROR] CADModel:125 - Updater not yet initialized, retry later 
+2026-04-02 13:38:12,038 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,042 [INFO] CADModel:165 - CPN selected for project level
+2026-04-02 13:38:12,042 [INFO] CADModel:114 - Register for checkConnection events
+2026-04-02 13:38:12,042 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,042 [ERROR] CADModel:125 - Updater not yet initialized, retry later 
+2026-04-02 13:38:12,048 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,203 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,207 [INFO] DbMcusAds:53 - JSON generation date=Tue Dec 16 04:11:46 PKT 2025 (1765840306612)
+2026-04-02 13:38:12,207 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,252 [WARN] DetailPanel:346 - Failed to get advertising image, set to default
+2026-04-02 13:38:12,328 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,329 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,329 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,330 [WARN] DetailPanel:346 - Failed to get advertising image, set to default
+2026-04-02 13:38:12,331 [FATAL] Updater:351 - Updater called before beeing initialized
+2026-04-02 13:38:12,377 [ERROR] Updater:1198 - MainUpdater not yet initialized. External WinMGr cannot be set.
+2026-04-02 13:38:12,380 [INFO] Updater:1134 - Updater Version found : 6.15.0
+2026-04-02 13:38:12,396 [INFO] ApplicationProperties:184 - Using Application install path: C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659
+2026-04-02 13:38:12,835 [INFO] MainUpdater:2872 - connection check result : 10
+2026-04-02 13:38:12,836 [INFO] MainUpdater:3604 - Updater definition file requires update
+2026-04-02 13:38:12,836 [INFO] MainUpdater:289 - Updater Check For Update Now.
+2026-04-02 13:38:12,837 [INFO] MicroXplorer:498 - Change Database Version : DB.6.0.150
+2026-04-02 13:38:12,842 [INFO] McuFinderGlobals:63 - Set McuFinder mode to 2 (CubeIDE integrated)
+2026-04-02 13:38:12,843 [INFO] UserAuth:487 - Internet connection configuration mode: 1
+2026-04-02 13:38:12,865 [INFO] JxBrowserEngine:152 - Initiate JxBrowser Engine with user profile folder
+2026-04-02 13:38:13,208 [INFO] ServerAccessManage:452 - Complete download http(s) 200
+2026-04-02 13:38:13,209 [INFO] ServerAccessManage:509 - Download File updaters.zip
+2026-04-02 13:38:13,742 [WARN] MainUpdater:1193 - Updater busy. Cannot search thirdparties
+2026-04-02 13:38:13,742 [INFO] ThirdPartyUpdaterWithRetryManager:96 - Updater plugin is busy. [1/15]
+2026-04-02 13:38:13,796 [INFO] FileExtend:248 - Unzip File : updaters.zip
+2026-04-02 13:38:13,796 [INFO] FileExtend:263 - Standard Zip Deflate
+2026-04-02 13:38:15,380 [INFO] ServerAccessManage:452 - Complete download http(s) 200
+2026-04-02 13:38:15,381 [INFO] ServerAccessManage:509 - Download File PacksControlFlags.xml
+2026-04-02 13:38:15,443 [INFO] WebApp:169 - Instantiating new browser for Auth
+2026-04-02 13:38:16,250 [INFO] ServerAccessManage:452 - Complete download http(s) 200
+2026-04-02 13:38:16,251 [INFO] ServerAccessManage:509 - Download File cubemx.pidx
+2026-04-02 13:38:16,413 [INFO] WebApp:463 - Apply proxy settings
+2026-04-02 13:38:16,414 [INFO] WebApp:548 - Chromium requires no authentication
+2026-04-02 13:38:16,441 [INFO] WebApp:491 - Direct internet connection detected
+2026-04-02 13:38:16,476 [INFO] LoadServerUpdatesThread:375 - End of LoadServerUpdate Thread
+2026-04-02 13:38:16,525 [INFO] WebApp:900 - Register for checkConnection events
+2026-04-02 13:38:16,525 [INFO] WebApp:463 - Apply proxy settings
+2026-04-02 13:38:16,526 [INFO] WebApp:548 - Chromium requires no authentication
+2026-04-02 13:38:16,526 [INFO] WebApp:491 - Direct internet connection detected
+2026-04-02 13:38:16,663 [INFO] CheckServerUpdateThread:120 - End of CheckServer Thread
+2026-04-02 13:38:16,936 [INFO] WebApp:225 - Starting web application
+2026-04-02 13:38:16,936 [INFO] WebApp:593 - Web application path used C:\ST\STM32CubeIDE_1.19.0\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\db\plugins\mcufinder\reactClient1\index.html
+2026-04-02 13:38:17,119 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-H7.3.5.0
+2026-04-02 13:38:17,129 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-MOTENVWB1.1.4.0
+2026-04-02 13:38:17,135 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-ATR-ASTRA1.2.0.2
+2026-04-02 13:38:17,145 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SMBUS.2.1.0
+2026-04-02 13:38:17,153 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST60.1.0.0
+2026-04-02 13:38:17,179 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-F7.1.1.0
+2026-04-02 13:38:17,191 [WARN] PackLoader:240 - Cannot read IP mode file for Cesanta.I-CUBE-Mongoose.7.19.0
+2026-04-02 13:38:17,196 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-MOTENV1.5.1.0
+2026-04-02 13:38:17,214 [WARN] PackLoader:240 - Cannot read IP mode file for WES.I-CUBE-Cesium.1.4.0
+2026-04-02 13:38:17,245 [WARN] PackLoader:240 - Cannot read IP mode file for Infineon.AIROC-Wi-Fi-Bluetooth-STM32.1.7.1
+2026-04-02 13:38:17,277 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-H7.3.4.0
+2026-04-02 13:38:17,295 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-DISPLAY.3.0.0
+2026-04-02 13:38:17,306 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-MOTENVWB1.1.5.0
+2026-04-02 13:38:17,322 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC10.1.0.0
+2026-04-02 13:38:17,334 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST60.1.1.0
+2026-04-02 13:38:17,347 [WARN] PackLoader:240 - Cannot read IP mode file for emotas.I-CUBE-CANOPEN.1.3.0
+2026-04-02 13:38:17,360 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-GNSS1.7.1.0
+2026-04-02 13:38:17,376 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-STBOX1.2.1.0
+2026-04-02 13:38:17,384 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-SMARTAG2.1.2.0
+2026-04-02 13:38:17,393 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-FLIGHT1.5.1.0
+2026-04-02 13:38:17,404 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2026-04-02 13:38:17,406 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2026-04-02 13:38:17,408 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2026-04-02 13:38:17,410 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2026-04-02 13:38:17,413 [INFO] LogOutputStream:77 - [STDOUT_REDIRECT] 1 : Invalid condition id : UX_CORESTACK_Condition cause : null
+2026-04-02 13:38:17,418 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-WL.2.0.0
+2026-04-02 13:38:17,423 [INFO] UserAuth:487 - Internet connection configuration mode: 1
+2026-04-02 13:38:17,428 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-MOTENV1.5.0.0
+2026-04-02 13:38:17,472 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-H7RS.1.2.0
+2026-04-02 13:38:17,488 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-BLE2.3.3.0
+2026-04-02 13:38:17,532 [INFO] WebApp:191 - Connection restablished
+2026-04-02 13:38:17,532 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC9.1.0.0
+2026-04-02 13:38:17,546 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfSSL.5.8.2
+2026-04-02 13:38:17,558 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-BLE1.7.1.0
+2026-04-02 13:38:17,568 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfMQTT.1.19.2
+2026-04-02 13:38:17,583 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-FREERTOS.1.4.0
+2026-04-02 13:38:17,596 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-EEPRMA1.5.2.0
+2026-04-02 13:38:17,610 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST67W61.1.1.0
+2026-04-02 13:38:17,692 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-MEMS1.12.0.0
+2026-04-02 13:38:17,825 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:17,826 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:17,856 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-G0.1.1.0
+2026-04-02 13:38:17,872 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SAFEA1.1.2.2
+2026-04-02 13:38:17,889 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC4.3.0.0
+2026-04-02 13:38:17,906 [WARN] PackLoader:240 - Cannot read IP mode file for EmbeddedOffice.I-CUBE-FS-RTOS.1.0.1
+2026-04-02 13:38:17,918 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-WB05N.2.0.0
+2026-04-02 13:38:17,926 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfTPM.3.8.0
+2026-04-02 13:38:17,936 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TCPP.4.2.0
+2026-04-02 13:38:17,949 [WARN] PackLoader:240 - Cannot read IP mode file for RealThread.X-CUBE-RT-Thread_Nano.4.1.1
+2026-04-02 13:38:17,958 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-ATR-SIGFOX1.3.2.0
+2026-04-02 13:38:17,969 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-FREERTOS.1.5.0
+2026-04-02 13:38:17,982 [WARN] PackLoader:240 - Cannot read IP mode file for ITTIA_DB.I-CUBE-ITTIADB.8.9.0
+2026-04-02 13:38:17,999 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC6.3.2.0
+2026-04-02 13:38:18,014 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST67W61.1.0.0
+2026-04-02 13:38:18,026 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AI.10.2.0
+2026-04-02 13:38:18,059 [WARN] PackLoader:240 - Cannot read IP mode file for SEGGER.I-CUBE-embOS.1.3.1
+2026-04-02 13:38:18,138 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ALGOBUILD.1.4.0
+2026-04-02 13:38:18,214 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-MEMS1.11.3.0
+2026-04-02 13:38:18,352 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-PM33A1.1.0.0
+2026-04-02 13:38:18,373 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-F4.1.1.0
+2026-04-02 13:38:18,386 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ISPU.2.1.0
+2026-04-02 13:38:18,406 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-IPS.3.2.0
+2026-04-02 13:38:18,426 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC12.1.0.0
+2026-04-02 13:38:18,452 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-L5.2.0.0
+2026-04-02 13:38:18,468 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC6.3.1.0
+2026-04-02 13:38:18,480 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-FREERTOS.1.3.1
+2026-04-02 13:38:18,491 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TOUCHGFX.4.26.0
+2026-04-02 13:38:18,498 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TOUCHGFX.4.26.1
+2026-04-02 13:38:18,509 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.FP-SNS-STAIOTCFT.1.0.0
+2026-04-02 13:38:18,519 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-DPower.1.3.0
+2026-04-02 13:38:18,541 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : LAN8742 Phy interface Condition cause : null
+2026-04-02 13:38:18,542 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-L4.2.0.0
+2026-04-02 13:38:18,544 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : LAN8742 Phy interface Condition cause : null
+2026-04-02 13:38:18,544 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : LAN8742 Phy interface Condition cause : null
+2026-04-02 13:38:18,545 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : LAN8742 Phy interface Condition cause : null
+2026-04-02 13:38:18,557 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SFXS2LP1.4.0.0
+2026-04-02 13:38:18,570 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ST67W61.1.2.0
+2026-04-02 13:38:18,588 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-BLEMGR.4.1.0
+2026-04-02 13:38:18,608 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,608 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,611 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-WB.2.0.0
+2026-04-02 13:38:18,612 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,612 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,613 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,613 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,613 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : UX DEVICE CLASS RTOS Condition cause : null
+2026-04-02 13:38:18,622 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-GNSS1.7.0.1
+2026-04-02 13:38:18,629 [WARN] ConditionMgr:438 - getConditionDescription Invalid condition id : Cortex-A Device cause : null
+2026-04-02 13:38:18,643 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : Cortex-A Device cause : null
+2026-04-02 13:38:18,644 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : Cortex-A Device cause : null
+2026-04-02 13:38:18,644 [WARN] ConditionMgr:1044 - genDependencies : Invalid condition id : Cortex-A Device cause : null
+2026-04-02 13:38:18,658 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-STSE01.2.0.0
+2026-04-02 13:38:18,676 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:18,677 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:18,677 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-SUBG2.5.0.0
+2026-04-02 13:38:18,714 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-H7RS.1.1.0
+2026-04-02 13:38:18,743 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-AZRTOS-G4.2.0.0
+2026-04-02 13:38:18,752 [WARN] PackLoader:240 - Cannot read IP mode file for wolfSSL.I-CUBE-wolfSSH.1.4.20
+2026-04-02 13:38:18,758 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-NFC7.2.0.0
+2026-04-02 13:38:18,771 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-IPS.3.1.0
+2026-04-02 13:38:18,780 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-ALS.1.0.2
+2026-04-02 13:38:18,789 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-STSE01.1.0.0
+2026-04-02 13:38:18,803 [WARN] PackLoader:240 - Cannot read IP mode file for STMicroelectronics.X-CUBE-TOF1.3.4.3
+2026-04-02 13:38:18,811 [INFO] ThirdParty:978 - Integrity check success = true
+2026-04-02 13:38:18,812 [INFO] IntegrityCheckThread:100 - exiting critical section [integrity check]
+2026-04-02 13:38:18,812 [INFO] IntegrityCheckThread:103 - End integrity checks thread
+2026-04-02 13:38:19,595 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:19,596 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:20,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:20,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:21,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:21,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:22,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:22,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:23,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:23,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:24,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:24,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:25,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:25,571 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:26,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:26,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:27,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:27,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:28,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:28,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:29,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:29,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:30,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:30,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:31,587 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:31,587 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:32,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:32,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:33,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:33,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:34,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:34,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:35,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:35,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:36,595 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:36,595 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:37,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:37,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:38,565 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:38,565 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:39,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:39,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:40,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:40,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:41,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:41,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:42,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:42,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:43,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:43,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:44,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:44,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:45,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:45,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:46,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:46,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:47,656 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:47,657 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:48,590 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:48,590 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:49,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:49,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:50,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:50,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:51,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:51,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:52,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:52,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:53,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:53,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:54,612 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:54,613 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:55,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:55,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:56,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:56,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:57,571 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:57,571 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:58,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:58,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:38:59,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:38:59,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:01,158 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:01,158 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:01,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:01,580 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:02,565 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:02,566 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:03,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:03,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:04,634 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:04,635 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:05,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:05,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:06,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:06,590 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:07,571 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:07,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:08,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:08,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:09,590 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:09,591 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:10,595 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:10,596 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:11,573 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:11,573 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:12,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:12,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:13,602 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:13,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:14,601 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:14,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:15,618 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:15,618 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:16,626 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:16,626 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:17,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:17,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:18,607 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:18,607 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:19,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:19,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:20,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:20,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:21,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:21,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:22,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:22,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:23,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:23,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:24,591 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:24,591 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:25,599 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:25,599 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:26,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:26,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:27,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:27,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:28,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:28,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:29,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:29,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:30,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:30,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:31,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:31,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:32,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:32,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:33,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:33,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:34,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:34,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:35,571 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:35,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:36,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:36,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:37,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:44,521 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:44,690 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:44,690 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:44,803 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:44,803 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:44,883 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:44,884 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:44,954 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:44,954 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:45,022 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:45,022 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:45,124 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:45,124 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:45,204 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:45,204 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:45,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:45,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:46,625 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:46,626 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:47,626 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:47,627 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:48,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:48,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:49,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:49,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:50,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:50,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:51,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:51,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:52,569 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:52,569 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:53,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:53,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:54,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:54,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:55,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:55,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:56,561 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:56,561 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:57,608 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:57,608 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:58,596 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:58,596 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:39:59,580 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:39:59,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:00,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:00,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:01,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:01,594 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:02,565 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:02,566 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:03,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:03,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:04,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:04,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:05,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:05,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:06,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:06,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:07,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:07,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:08,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:08,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:09,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:09,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:10,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:10,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:11,599 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:11,600 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:12,610 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:12,611 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:13,592 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:13,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:14,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:14,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:17,177 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:17,178 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:17,276 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:17,277 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:17,621 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:17,621 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:18,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:18,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:19,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:19,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:20,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:20,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:21,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:21,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:22,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:22,581 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:23,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:23,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:24,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:24,579 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:25,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:25,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:26,573 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:26,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:27,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:27,585 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:28,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:28,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:29,636 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:29,637 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:30,601 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:30,602 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:31,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:31,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:32,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:32,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:33,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:33,582 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:34,591 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:34,591 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:35,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:35,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:36,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:36,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:37,573 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:37,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:38,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:38,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:39,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:39,572 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:40,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:40,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:41,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:41,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:42,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:42,610 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:43,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:43,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:44,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:44,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:45,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:45,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:46,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:46,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:47,602 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:47,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:48,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:48,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:49,601 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:49,602 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:50,607 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:50,607 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:51,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:51,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:52,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:52,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:53,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:53,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:54,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:54,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:55,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:55,570 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:56,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:56,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:57,623 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:57,624 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:58,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:58,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:40:59,651 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:40:59,652 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:00,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:00,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:01,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:01,587 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:02,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:02,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:03,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:03,578 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:04,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:04,595 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:05,607 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:05,607 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:06,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:06,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:07,606 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:07,606 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:08,590 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:08,590 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:09,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:09,577 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:10,588 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:10,589 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:11,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:11,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:12,575 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:12,576 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:13,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:13,574 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:14,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:14,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:15,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:15,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:16,629 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:16,629 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:17,602 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:17,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:18,609 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:18,611 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:19,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:19,584 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:20,599 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:20,599 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:21,606 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:21,606 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:22,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:22,583 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:23,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:23,605 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:24,608 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:24,608 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:25,623 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:25,623 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:26,614 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:26,614 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:27,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:27,586 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:28,593 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:28,598 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:29,606 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:29,606 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:30,650 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:30,650 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:31,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:31,603 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
+2026-04-02 13:41:32,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] [Fatal Error] :2:9: Content is not allowed in prolog.
+2026-04-02 13:41:32,604 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 

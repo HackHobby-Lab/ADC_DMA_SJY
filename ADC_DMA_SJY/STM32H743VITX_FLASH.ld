@@ -122,6 +122,15 @@ SECTIONS
     PROVIDE_HIDDEN (__fini_array_end = .);
   } >FLASH
 
+  /* DMA buffer in D2 SRAM (non-cacheable via MPU) */
+  .dma_buffer (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.dma_buffer)
+    *(.dma_buffer*)
+    . = ALIGN(4);
+  } >RAM_D2
+
   /* used by the startup to initialize data */
   _sidata = LOADADDR(.data);
 

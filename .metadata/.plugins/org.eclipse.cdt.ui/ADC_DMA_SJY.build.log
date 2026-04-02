@@ -1,10 +1,10 @@
-11:03:50 **** Incremental Build of configuration Debug for project ADC_DMA_SJY ****
+13:39:12 **** Incremental Build of configuration Debug for project ADC_DMA_SJY ****
 make -j12 all 
 arm-none-eabi-size  ADC_DMA_SJY.elf 
    text	   data	    bss	    dec	    hex	filename
-  36352	    260	   8708	  45320	   b108	ADC_DMA_SJY.elf
+  54768	    340	  15644	  70752	  11460	ADC_DMA_SJY.elf
 Finished building: default.size.stdout
  
 
-11:03:50 Build Finished. 0 errors, 0 warnings. (took 274ms)
+13:39:14 Build Finished. 0 errors, 0 warnings. (took 1s.743ms)
 

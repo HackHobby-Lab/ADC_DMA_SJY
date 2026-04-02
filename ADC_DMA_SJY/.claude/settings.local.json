@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -E \"\\\\.\\(c|h|ld|ioc|mk\\)$\")",
+      "Bash(make clean:*)",
+      "Bash(make -j8)",
+      "Read(//c/ST/**)",
+      "Read(//c/Program Files/**)",
+      "Bash(where.exe make:*)",
+      "Bash(where.exe arm-none-eabi-gcc:*)"
+    ]
+  }
+}
