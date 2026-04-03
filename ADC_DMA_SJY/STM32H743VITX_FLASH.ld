@@ -166,6 +166,15 @@ SECTIONS
     . = ALIGN(8);
   } >RAM_D1
 
+  /* DMA buffer in D2 SRAM (DMA1/DMA2 accessible) */
+  .dma_buffer (NOLOAD) :
+  {
+    . = ALIGN(4);
+    *(.dma_buffer)
+    *(.dma_buffer*)
+    . = ALIGN(4);
+  } >RAM_D2
+
   /* Remove information from the standard libraries */
   /DISCARD/ :
   {
