@@ -64,8 +64,8 @@ all: main-build
 main-build: ADC_DMA_SJY.elf secondary-outputs
 
 # Tool invocations
-ADC_DMA_SJY.elf ADC_DMA_SJY.map: $(OBJS) $(USER_OBJS) E:\STM32-Proj\ADC_DMA_SJY\ADC_DMA_SJY\STM32H743VITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "ADC_DMA_SJY.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"E:\STM32-Proj\ADC_DMA_SJY\ADC_DMA_SJY\STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ADC_DMA_SJY.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+ADC_DMA_SJY.elf ADC_DMA_SJY.map: $(OBJS) $(USER_OBJS) C:\Users\HP\Documents\GitHub\ADC_DMA_SJY_V6\ADC_DMA_SJY\STM32H743VITX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "ADC_DMA_SJY.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"C:\Users\HP\Documents\GitHub\ADC_DMA_SJY_V6\ADC_DMA_SJY\STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ADC_DMA_SJY.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

@@ -1,0 +1,130 @@
+================================================================================
+  ROOT CAUSE ANALYSIS — MAX1195ECM+D ADC Failure
+  Project: ADC_DMA_SJY_V6
+  Date: 2026-04-04
+================================================================================
+
+SYMPTOM
+-------
+The MAX1195ECM+D dual 8-bit ADC outputs stuck values (Channel A: 187/251,
+Channel B: 218) or all zeros. The ADC does not respond to analog input
+signals. Physical touching of input pins occasionally produces brief data
+changes but the system never reaches stable mid-scale (128) operation.
+
+ROOT CAUSE
+----------
+REFOUT (Pin 45) is not connected to REFIN (Pin 46). The 10K feedback
+resistor required between these two pins is missing from the PCB.
+
+MEASURED EVIDENCE
+-----------------
+With VDD = 3.3V, the following voltages were measured:
+
+    Pin 2  (VDD)    = 3.3V      (correct)
+    Pin 45 (REFOUT) = floating  (should be ~2.048V)
+    Pin 46 (REFIN)  = floating  (should be ~2.048V)
+    Pin 47 (REFP)   = 96.7mV   (should be ~2.012V)
+    Pin 48 (REFN)   = 96.7mV   (should be ~0.988V)
+    Pin 1  (COM)    = 97.7mV   (should be ~1.500V)
+
+All reference voltages are near zero. The internal reference is inactive.
+
+WHY THIS IS THE ROOT CAUSE
+---------------------------
+The MAX1195 internal reference operates as a feedback loop:
+
+    1. The on-chip bandgap generates a stable 2.048V on REFOUT (Pin 45).
+    2. REFOUT must be fed back to REFIN (Pin 46) through a 10K resistor.
+    3. When REFIN receives this voltage, the internal reference buffers
+       activate and generate three critical voltages:
+
+           REFP = VDD/2 + VREFIN/4 = ~2.012V  (positive reference)
+           REFN = VDD/2 - VREFIN/4 = ~0.988V  (negative reference)
+           COM  = VDD/2             = ~1.500V  (common-mode output)
+
+    4. The ADC conversion formula depends on all three:
+
+           Digital Output = ((IN+) - (IN-)) / (REFP - REFN) x 128 + 128
+
+Without the REFOUT-to-REFIN connection:
+    - The reference buffers never activate.
+    - REFP, REFN, and COM remain near 0V.
+    - The denominator (REFP - REFN) is effectively zero — the ADC has no
+      scale reference and cannot perform meaningful conversion.
+    - COM at ~0.1V instead of 1.5V means the negative inputs (INA-, INB-)
+      which are wired to COM are biased at the wrong voltage.
+    - The ADC outputs are undefined — either stuck at a digital pattern
+      determined by internal bias currents, or clipped to the rail.
+
+This single missing connection disables the entire analog reference chain
+and renders the ADC non-functional regardless of all other circuit
+parameters being correct.
+
+CASCADE EFFECT
+--------------
+The missing reference caused the following observed failure chain:
+
+    REFOUT disconnected from REFIN
+        |
+        v
+    Internal reference buffers inactive
+        |
+        v
+    REFP = REFN = ~0.1V (no conversion range)
+    COM = ~0.1V (no common-mode bias)
+        |
+        v
+    INA-/INB- biased at 0.1V instead of 1.5V (wired to COM)
+        |
+        v
+    Differential inputs at wrong operating point
+        |
+        v
+    ADC outputs stuck at fixed digital codes (187/251/218)
+
+SOLUTION
+--------
+Solder a 10K resistor between REFOUT (Pin 45) and REFIN (Pin 46).
+Solder a 100nF capacitor from REFIN (Pin 46) to GND for noise filtering.
+
+    REFOUT (Pin 45) ---- 10K ---- REFIN (Pin 46)
+                                      |
+                                    100nF
+                                      |
+                                     GND
+
+Additionally, to set the correct DC bias on the positive analog inputs
+(which are AC-coupled from the ADE-11X+ mixer IF outputs through 680 ohm):
+
+    INA+ (Pin 4) ---- 100K ---- COM (Pin 1)
+    INB+ (Pin 9) ---- 100K ---- COM (Pin 1)
+
+EXPECTED RESULT AFTER FIX
+--------------------------
+Reference voltages:
+    REFOUT = ~2.048V
+    REFIN  = ~2.048V
+    REFP   = ~2.012V
+    REFN   = ~0.988V
+    COM    = ~1.500V
+
+ADC operation (no RF signal):
+    Channel A = ~128 +/- noise
+    Channel B = ~128 +/- noise
+
+ADC operation (1090 MHz RF signal present):
+    Channel A = 0-255 range, varying with signal
+    Channel B = 0-255 range, varying with signal
+
+REFERENCE
+---------
+MAX1195ECM+D Datasheet, Page 10 (Pin Description), Page 13 (Analog Inputs
+and Reference Configurations):
+
+    "In internal reference mode, connect the internal reference output
+     REFOUT to REFIN through a resistor (e.g., 10K)."
+
+    "For stability and noise-filtering purposes, bypass REFIN with a
+     >10nF capacitor to GND."
+
+================================================================================

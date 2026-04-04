@@ -1,0 +1,121 @@
+================================================================================
+  QUERY: MAX1195ECM+D REFOUT-to-REFIN Connection Requirement
+  Project: ADC_DMA_SJY_V6
+  Date: 2026-04-04
+  IC: MAX1195ECM+D (Dual 8-Bit 40Msps ADC, 48-Pin TQFP)
+  Datasheet: Maxim 19-2410; Rev 0; 4/02
+================================================================================
+
+QUESTION
+--------
+Is a 10K resistor between REFOUT (Pin 45) and REFIN (Pin 46) mandatory
+for the MAX1195ECM+D to function as an ADC, or is it optional?
+
+Our PCB currently has REFOUT and REFIN both unconnected (floating). No
+external reference source is provided. REFIN is not grounded. The ADC
+is powered at VDD = 3.3V and clocked at 20 MHz. All other connections
+(VDD, OVDD, GND, OGND, CLK, PD=LOW, OE=LOW, SLEEP=LOW, T/B=LOW) are
+confirmed correct.
+
+OBSERVED BEHAVIOR
+-----------------
+With REFOUT and REFIN floating, the following DC voltages were measured:
+
+    VDD     (Pin 2)  = 3.30V
+    REFOUT  (Pin 45) = floating / not connected
+    REFIN   (Pin 46) = floating / not connected
+    REFP    (Pin 47) = 96.7mV   (expected ~2.012V per datasheet p.3)
+    REFN    (Pin 48) = 96.7mV   (expected ~0.988V per datasheet p.3)
+    COM     (Pin 1)  = 97.7mV   (expected ~1.500V per datasheet p.4)
+
+The ADC digital outputs show fixed stuck values that do not respond to
+analog input signals.
+
+DATASHEET REFERENCES FOR REVIEW
+--------------------------------
+The following datasheet sections are relevant to this question:
+
+1. PAGE 3 — Electrical Characteristics, Internal Reference section:
+   "Reference Output Voltage VREFOUT = 2.048V ±3%"
+   Test condition header states: "REFOUT connected to REFIN through a
+   10k resistor" — this condition is applied to ALL specifications in
+   the table.
+
+2. PAGE 4 — Electrical Characteristics, continued:
+   "Common-Mode Level VCOM = VDD/2 ±0.1V"
+   "Differential Reference Output Voltage VREF = VREFP - VREFN = 1.024V"
+   These values are specified under the same test condition (REFOUT
+   connected to REFIN through 10K).
+
+3. PAGE 6 — Note 4:
+   "REFIN and REFOUT should be bypassed to GND with a 0.1uF (min) and
+   2.2uF (typ) capacitor."
+
+4. PAGE 10-11 — Pin Description:
+   Pin 45 (REFOUT): "Internal Reference Voltage Output. May be connected
+   to REFIN through a resistor or a resistor divider."
+   Pin 46 (REFIN): "Reference Input. VREFIN = 2 x (VREFP - VREFN).
+   Bypass to GND with a > 0.1uF capacitor."
+   Pin 1 (COM): "Common-Mode Voltage I/O."
+
+5. PAGE 13 — Analog Inputs and Reference Configurations:
+   "The MAX1195 provides three modes of reference operation:
+    - Internal reference mode
+    - Buffered external reference mode
+    - Unbuffered external reference mode"
+
+   Internal reference mode:
+   "In internal reference mode, connect the internal reference output
+   REFOUT to REFIN through a resistor (e.g., 10k) or resistor divider,
+   if an application requires a reduced full-scale range."
+
+   Buffered external reference mode:
+   "In buffered external reference mode, adjust the reference voltage
+   levels externally by applying a stable and accurate voltage at REFIN."
+
+   Unbuffered external reference mode:
+   "In unbuffered external reference mode, connect REFIN to GND. This
+   deactivates the on-chip reference buffers for REFP, COM, and REFN."
+
+6. PAGE 13 — Full-scale range definition:
+   "The full-scale range of the MAX1195 is determined by the internally
+   generated voltage difference between REFP (VDD/2 + VREFIN/4) and
+   REFN (VDD/2 - VREFIN/4)."
+
+SPECIFIC POINTS REQUIRING CLARIFICATION
+-----------------------------------------
+A. The datasheet describes three reference modes. Our board does not
+   implement any of them (REFIN is floating, not connected to REFOUT,
+   not driven externally, and not grounded). Is an undefined REFIN state
+   a valid operating condition?
+
+B. The phrase on Page 13 — "connect the internal reference output REFOUT
+   to REFIN through a resistor (e.g., 10k) or resistor divider, if an
+   application requires a reduced full-scale range" — does the clause
+   "if an application requires a reduced full-scale range" apply only to
+   the resistor divider option, or does it make the entire REFOUT-to-REFIN
+   connection conditional?
+
+C. With REFP = REFN = ~0.1V (measured), the differential reference voltage
+   is effectively zero. The ADC conversion formula divides the input by
+   (REFP - REFN). Is the ADC expected to produce valid output codes when
+   its reference voltage is zero?
+
+D. All electrical specifications in the datasheet (pages 2-6) are stated
+   under the test condition "REFOUT connected to REFIN through a 10k
+   resistor." Are any specifications valid when this condition is not met
+   and no alternative reference mode is configured?
+
+PROPOSED FIX
+------------
+Solder a 10K resistor from REFOUT (Pin 45) to REFIN (Pin 46), and a
+100nF capacitor from REFIN (Pin 46) to GND. This enables internal
+reference mode per the datasheet Page 13 description.
+
+    REFOUT (Pin 45) ---- 10K ---- REFIN (Pin 46)
+                                      |
+                                    100nF
+                                      |
+                                     GND
+
+================================================================================

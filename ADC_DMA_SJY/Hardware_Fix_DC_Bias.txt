@@ -1,0 +1,45 @@
+================================================================================
+  MAX1195ECM+D ADC Input DC Bias Fix
+  Project: ADC_DMA_SJY_V6
+  Date: 2026-04-04
+================================================================================
+
+ISSUE
+-----
+The MAX1195ECM+D dual 8-bit ADC does not output valid data on power-up.
+All 16 data lines (D0A-D7A, D0B-D7B) remain at logic LOW (0x0000) until
+the analog input pins are physically touched, after which the ADC begins
+outputting static non-mid-scale values (~187/218 instead of expected ~128).
+
+ROOT CAUSE
+----------
+The differential analog inputs (INA+, INA-, INB+, INB-) lack a DC operating
+point. The positive inputs are AC-coupled from the ADE-11X+ mixer IF outputs
+through 680 ohm resistors, and the negative inputs are AC-coupled to GND
+through 100nF capacitors. With no DC bias path, all four input pins float
+at undefined voltages, preventing the ADC from establishing a valid
+conversion reference.
+
+SOLUTION
+--------
+Add 100K ohm pull-up resistors to the 3.3V rail on each of the four analog
+input pins of the MAX1195ECM+D:
+
+    Pin 4  (INA+)  --  100K  --  3.3V
+    Pin 5  (INA-)  --  100K  --  3.3V
+    Pin 8  (INB-)  --  100K  --  3.3V
+    Pin 9  (INB+)  --  100K  --  3.3V
+
+The 100K resistance is high enough to avoid loading the mixer signal path
+while providing a defined DC bias near mid-supply. Combined with the existing
+100nF decoupling capacitors on the negative inputs, this sets the quiescent
+operating point so that the ADC outputs mid-scale (~128) with no signal
+present.
+
+VERIFICATION
+------------
+After applying the fix, the ADC outputs valid data immediately on power-up
+without any physical intervention. With no RF signal, both channels read
+approximately 128 +/- noise floor, confirming correct DC biasing.
+
+================================================================================

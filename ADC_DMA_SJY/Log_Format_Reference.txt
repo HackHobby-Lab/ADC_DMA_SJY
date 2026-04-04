@@ -1,0 +1,76 @@
+================================================================================
+  ADC_DMA_SJY — Log Output Format Reference
+  Project: ADC_DMA_SJY_V6
+  Date: 2026-04-04
+================================================================================
+
+OUTPUT FORMAT
+-------------
+Each line is transmitted over USB CDC every 200 ms:
+
+  IDR=0xNNNN DMA=0xNNNN NDTR=N CB=N | A:N N N N B:N N N N
+
+
+FIELD DEFINITIONS
+-----------------
+
+IDR        Live snapshot of GPIOD Input Data Register (PD0-PD15).
+           This is a direct read of the 16-bit parallel data bus from
+           the MAX1195ECM+D at the instant the main loop executes.
+           Upper byte = Channel A raw data (before bit-reversal).
+           Lower byte = Channel B raw data.
+
+DMA        Value of dma_buf[0], the first entry in the circular DMA
+           buffer located in D2 SRAM. Represents a previously captured
+           sample written by DMA. Should closely match IDR when the
+           ADC output is relatively constant.
+
+NDTR       DMA Number of Data To Register. Counts down from 1024
+           with each DMA transfer. A changing value across successive
+           log lines confirms the DMA engine is actively transferring
+           data from GPIOD into the circular buffer at 20 MSPS.
+
+CB         DMA callback counter. Increments by 1 each time a DMA
+           half-transfer (512 samples) or full-transfer (1024 samples)
+           interrupt fires. An increase of approximately 7,850 per
+           200 ms log interval confirms the system is capturing at
+           the expected 20 MHz sample rate.
+
+A:N N N N  First four processed samples of MAX1195 Channel A
+           (chanA[0] through chanA[3]). Derived from the upper byte
+           of each 16-bit DMA sample with bit-order reversal applied
+           to correct the PCB wiring. Values range 0-255.
+
+B:N N N N  First four processed samples of MAX1195 Channel B
+           (chanB[0] through chanB[3]). Derived from the lower byte
+           of each 16-bit DMA sample, used directly without reversal.
+           Values range 0-255.
+
+
+INTERPRETING THE OUTPUT
+-----------------------
+
+Healthy system, no RF signal:
+  IDR=0x8080 DMA=0x8080 NDTR=xxx CB=increasing | A:128 127 129 128 B:128 130 127 129
+  Both channels at mid-scale (~128) with small noise variations.
+  NDTR changes every line. CB increases steadily.
+
+Healthy system, RF signal present:
+  IDR=0xA432 DMA=0x3BC7 NDTR=xxx CB=increasing | A: 45 180  23 210 B: 50 199  55 167
+  Values swing widely across 0-255 on both channels.
+
+ADC not clocked or not powered:
+  IDR=0x0000 DMA=0x0000 NDTR=xxx CB=increasing | A:  0   0   0   0 B:  0   0   0   0
+  All zeros. DMA runs but reads zeros. Verify SI5351A CLK0 and
+  MAX1195 power supply.
+
+DC bias incorrect (inputs at rail):
+  IDR=0xDDDA DMA=0xDDDA NDTR=xxx CB=increasing | A:187 187 251 187 B:218 218 218 218
+  Only 1-2 bits toggle. Channels stuck near full-scale. Analog
+  inputs require proper mid-supply (1.65V) DC biasing.
+
+DMA not running:
+  NDTR stuck at 1024, CB stuck at 0.
+  Timer or DMA configuration error.
+
+================================================================================

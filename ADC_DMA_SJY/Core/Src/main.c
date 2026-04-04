@@ -65,8 +65,6 @@
 /* ---------- DMA / ADC capture ---------- */
 #define DMA_BUF_SIZE  1024
 
-/* ---------- DAC sine LUT ---------- */
-#define SINE_LUT_SIZE  64
 
 /* USER CODE END PD */
 
@@ -90,20 +88,11 @@ DMA_HandleTypeDef hdma_tim2_up;
 static volatile uint8_t chanA[DMA_BUF_SIZE / 2];
 static volatile uint8_t chanB[DMA_BUF_SIZE / 2];
 
-/* DAC index */
-static volatile uint8_t dac_idx = 0;
+/* DMA callback counter and ready flags */
+static volatile uint32_t dma_cb_count = 0;
+static volatile uint8_t  dma_half_ready = 0;
+static volatile uint8_t  dma_full_ready = 0;
 
-/* 64-point 12-bit sine wave look-up table */
-static const uint16_t sine_lut[SINE_LUT_SIZE] = {
-  2048, 2249, 2447, 2642, 2831, 3013, 3185, 3347,
-  3496, 3631, 3750, 3854, 3940, 4007, 4056, 4086,
-  4095, 4086, 4056, 4007, 3940, 3854, 3750, 3631,
-  3496, 3347, 3185, 3013, 2831, 2642, 2447, 2249,
-  2048, 1847, 1649, 1454, 1265, 1083,  911,  750,
-   601,  466,  346,  243,  157,   89,   40,   10,
-     1,   10,   40,   89,  157,  243,  346,  466,
-   601,  750,  911, 1083, 1265, 1454, 1649, 1847
-};
 
 /* USER CODE END PV */
 
@@ -170,10 +159,10 @@ static void ADF4351_WriteReg(GPIO_TypeDef *le_port, uint16_t le_pin,
                              uint32_t val);
 static void ADF4351_Init(void);
 static void TIM2_DMA_Init(void);
-static void DAC1_Init(void);
-
 static uint8_t reverse_bits(uint8_t b);
 static void extract_channels(volatile uint16_t *src, uint32_t count);
+void DMA_XferHalfCplt(DMA_HandleTypeDef *hdma);
+void DMA_XferCplt(DMA_HandleTypeDef *hdma);
 
 /* USER CODE END PFP */
 
@@ -181,10 +170,11 @@ static void extract_channels(volatile uint16_t *src, uint32_t count);
 /* USER CODE BEGIN 0 */
 
 /* ================================================================
- *  SI5351A  —  25 MHz crystal, output 25 MHz on CLK1 & CLK2,
- *              CLK0 disabled (TIM2 drives ADC clock net).
+ *  SI5351A  —  25 MHz crystal
  *  PLL A = 900 MHz  (25 MHz × 36)
- *  MS1 = MS2 = divide-by-36 → 25 MHz
+ *  CLK0 = 20 MHz  (MS0 = divide-by-45) → MAX1195 ADC clock + PA0
+ *  CLK1 = 25 MHz  (MS1 = divide-by-36) → ADF4351 #1 ref
+ *  CLK2 = 25 MHz  (MS2 = divide-by-36) → ADF4351 #2 ref
  * ================================================================ */
 static void SI5351_Init(void)
 {
@@ -208,7 +198,20 @@ static void SI5351_Init(void)
   si_write_reg(32, 0x00);   /* MSNA_P2[15:8]  */
   si_write_reg(33, 0x00);   /* MSNA_P2[7:0]   */
 
-  /* --- Multisynth 1 (CLK1): a=36 same params --- */
+  /* --- Multisynth 0 (CLK0): a=45, b=0, c=1 ---
+   * 900 MHz / 45 = 20 MHz
+   * P1 = 128*45 - 512 = 5248 = 0x1480
+   * P2 = 0,  P3 = 1                                   */
+  si_write_reg(42, 0x00);   /* MS0_P3[15:8]  */
+  si_write_reg(43, 0x01);   /* MS0_P3[7:0]   */
+  si_write_reg(44, 0x00);   /* MS0_P1[17:16] */
+  si_write_reg(45, 0x14);   /* MS0_P1[15:8]  */
+  si_write_reg(46, 0x80);   /* MS0_P1[7:0]   */
+  si_write_reg(47, 0x00);   /* MS0_P3[19:16] | MS0_P2[19:16] */
+  si_write_reg(48, 0x00);   /* MS0_P2[15:8]  */
+  si_write_reg(49, 0x00);   /* MS0_P2[7:0]   */
+
+  /* --- Multisynth 1 (CLK1): a=36 → 25 MHz --- */
   si_write_reg(50, 0x00);
   si_write_reg(51, 0x01);
   si_write_reg(52, 0x00);
@@ -218,7 +221,7 @@ static void SI5351_Init(void)
   si_write_reg(56, 0x00);
   si_write_reg(57, 0x00);
 
-  /* --- Multisynth 2 (CLK2): a=36 same params --- */
+  /* --- Multisynth 2 (CLK2): a=36 → 25 MHz --- */
   si_write_reg(58, 0x00);
   si_write_reg(59, 0x01);
   si_write_reg(60, 0x00);
@@ -228,17 +231,18 @@ static void SI5351_Init(void)
   si_write_reg(64, 0x00);
   si_write_reg(65, 0x00);
 
+  /* CLK0 control: PLLA, 8 mA, MS0 as source, powered on */
+  si_write_reg(16, 0x0F);
   /* CLK1 control: PLLA, 8 mA, MS1 as source, powered on */
   si_write_reg(17, 0x0F);
   /* CLK2 control: PLLA, 8 mA, MS2 as source, powered on */
   si_write_reg(18, 0x0F);
-  /* CLK0 stays powered down (0x80 already written) */
 
   /* Reset PLL A */
   si_write_reg(177, 0x20);
 
-  /* Enable CLK1 & CLK2 only (bits 1,2 = 0 means enabled) */
-  si_write_reg(3, 0xF9);
+  /* Enable CLK0, CLK1 & CLK2 (bits 0,1,2 = 0 means enabled) */
+  si_write_reg(3, 0xF8);
 }
 
 /* ================================================================
@@ -317,11 +321,13 @@ static void ADF4351_Init(void)
 }
 
 /* ================================================================
- *  TIM2 + DMA1  —  2 MHz PWM on PA0 (ADC clock),
- *                   DMA reads GPIOD->IDR into circular buffer.
+ *  TIM2 + DMA1  —  Internal 20 MHz timer, DMA on update event
  *
- *  Timer clock = 2 × APB1 = 240 MHz  (APB1 prescaler > 1)
- *  ARR = 119  →  240 MHz / 120 = 2 MHz
+ *  Timer clock = 2 × APB1 = 240 MHz.  ARR = 11 → 240/12 = 20 MHz.
+ *  Both TIM2 (240 MHz ÷ 12) and SI5351A CLK0 (900 MHz ÷ 45) derive
+ *  20 MHz from the same 25 MHz crystal, so they are frequency-locked.
+ *  DMA reads GPIOD->IDR on each update event → 20 MSPS capture.
+ *  PA0 left as AF input (receives CLK0 but timer uses internal clock).
  * ================================================================ */
 static void TIM2_DMA_Init(void)
 {
@@ -331,7 +337,7 @@ static void TIM2_DMA_Init(void)
 
   /* ---- Configure DMA1 Stream 0 ---- */
   hdma_tim2_up.Instance                 = DMA1_Stream0;
-  hdma_tim2_up.Init.Request             = DMA_REQUEST_TIM2_UP;  /* 22 */
+  hdma_tim2_up.Init.Request             = DMA_REQUEST_TIM2_UP;
   hdma_tim2_up.Init.Direction           = DMA_PERIPH_TO_MEMORY;
   hdma_tim2_up.Init.PeriphInc           = DMA_PINC_DISABLE;
   hdma_tim2_up.Init.MemInc              = DMA_MINC_ENABLE;
@@ -356,37 +362,13 @@ static void TIM2_DMA_Init(void)
                    (uint32_t)dma_buf,
                    DMA_BUF_SIZE);
 
-  /* ---- Configure TIM2 (direct registers) ---- */
+  /* ---- Configure TIM2 — internal 20 MHz ---- */
   TIM2->PSC   = 0;
-  TIM2->ARR   = 119;                         /* 240 MHz / 120 = 2 MHz */
-  TIM2->CCR1  = 60;                          /* 50 % duty */
-  TIM2->CCMR1 = (6U << TIM_CCMR1_OC1M_Pos)  /* PWM mode 1 */
-              |  TIM_CCMR1_OC1PE;            /* preload enable */
-  TIM2->CCER  = TIM_CCER_CC1E;              /* enable CH1 output */
-  TIM2->DIER  = TIM_DIER_UDE;               /* DMA on update */
-  TIM2->CR1   = TIM_CR1_ARPE;               /* auto-reload preload */
-  TIM2->EGR   = TIM_EGR_UG;                 /* force update event */
-  TIM2->CR1  |= TIM_CR1_CEN;                /* start timer */
-}
-
-/* ================================================================
- *  DAC1 channel 1  —  PA4 (analogue), 12-bit, direct register
- *  PA4 was used for ADF1_LE during init; now repurposed for DAC.
- * ================================================================ */
-static void DAC1_Init(void)
-{
-  GPIO_InitTypeDef gpio = {0};
-
-  /* Reconfigure PA4 as analogue (DAC output) */
-  gpio.Pin  = GPIO_PIN_4;
-  gpio.Mode = GPIO_MODE_ANALOG;
-  gpio.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOA, &gpio);
-
-  /* Enable DAC clock and start channel 1 */
-  __HAL_RCC_DAC12_CLK_ENABLE();
-  DAC1->CR     = DAC_CR_EN1;
-  DAC1->DHR12R1 = sine_lut[0];
+  TIM2->ARR   = 11;                          /* 240 MHz / 12 = 20 MHz */
+  TIM2->DIER  = TIM_DIER_UDE;               /* DMA on update event    */
+  TIM2->CR1   = TIM_CR1_ARPE | TIM_CR1_URS; /* URS: only overflow → UEV */
+  TIM2->EGR   = TIM_EGR_UG;                 /* load shadow registers  */
+  TIM2->CR1  |= TIM_CR1_CEN;                /* start timer            */
 }
 
 /* ---- Reverse bits in a byte (Channel A wiring is reversed) ---- */
@@ -412,13 +394,15 @@ static void extract_channels(volatile uint16_t *src, uint32_t count)
 void DMA_XferHalfCplt(DMA_HandleTypeDef *hdma)
 {
   (void)hdma;
-  extract_channels(&dma_buf[0], DMA_BUF_SIZE / 2);
+  dma_cb_count++;
+  dma_half_ready = 1;
 }
 
 void DMA_XferCplt(DMA_HandleTypeDef *hdma)
 {
   (void)hdma;
-  extract_channels(&dma_buf[DMA_BUF_SIZE / 2], DMA_BUF_SIZE / 2);
+  dma_cb_count++;
+  dma_full_ready = 1;
 }
 
 /* USER CODE END 0 */
@@ -458,18 +442,15 @@ int main(void)
   MX_USB_DEVICE_Init();
   /* USER CODE BEGIN 2 */
 
-  /* 1. Configure SI5351A — 25 MHz ref clocks for ADF4351s */
+  /* 1. Configure SI5351A — CLK0=20 MHz (ADC), CLK1/CLK2=25 MHz (ADF refs) */
   SI5351_Init();
-  HAL_Delay(10);
+  HAL_Delay(50);   /* give PLL time to lock */
 
   /* 2. Program both ADF4351 PLLs for 1090 MHz */
   ADF4351_Init();
   HAL_Delay(10);
 
-  /* 3. Reconfigure PA4 as DAC output (was ADF1_LE during programming) */
-  DAC1_Init();
-
-  /* 4. Start TIM2 (2 MHz ADC clock on PA0) + DMA capture from GPIOD */
+  /* 3. TIM2 internal 20 MHz + DMA capture from GPIOD */
   TIM2_DMA_Init();
 
   /* USER CODE END 2 */
@@ -480,22 +461,29 @@ int main(void)
   {
     HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_7);
 
-    /* Step DAC through sine LUT */
-    DAC1->DHR12R1 = sine_lut[dac_idx];
-    uint16_t dac_val = sine_lut[dac_idx];
-    dac_idx = (dac_idx + 1) % SINE_LUT_SIZE;
+    /* Process DMA data in main loop (not in ISR) */
+    if (dma_half_ready) {
+      dma_half_ready = 0;
+      extract_channels(&dma_buf[0], DMA_BUF_SIZE / 2);
+    }
+    if (dma_full_ready) {
+      dma_full_ready = 0;
+      extract_channels(&dma_buf[DMA_BUF_SIZE / 2], DMA_BUF_SIZE / 2);
+    }
 
     /* Snapshot current state */
     uint16_t idr_val = (uint16_t)(GPIOD->IDR & 0xFFFF);
     uint16_t dma_val = dma_buf[0];
-    uint32_t tim_val = TIM2->CNT;
+    uint32_t ndtr_val = DMA1_Stream0->NDTR;
+    uint32_t cb_val   = dma_cb_count;
 
     /* Format debug string */
-    char msg[160];
+    char msg[200];
     int len = snprintf(msg, sizeof(msg),
-        "IDR=0x%04X  DMA=0x%04X  TIM2=%3lu  DAC=%4d"
-        " | A: %3d %3d %3d %3d  B: %3d %3d %3d %3d\r\n",
-        idr_val, dma_val, (unsigned long)tim_val, dac_val,
+        "IDR=0x%04X DMA=0x%04X NDTR=%lu CB=%lu"
+        " | A:%3d %3d %3d %3d B:%3d %3d %3d %3d\r\n",
+        idr_val, dma_val,
+        (unsigned long)ndtr_val, (unsigned long)cb_val,
         chanA[0], chanA[1], chanA[2], chanA[3],
         chanB[0], chanB[1], chanB[2], chanB[3]);
 
@@ -596,7 +584,7 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /* ---- PA0 — TIM2_CH1 (2 MHz ADC clock output), AF1 ---- */
+  /* ---- PA0 — TIM2_CH1 input (receives 20 MHz from SI5351A CLK0), AF1 ---- */
   GPIO_InitStruct.Pin       = GPIO_PIN_0;
   GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
   GPIO_InitStruct.Pull      = GPIO_NOPULL;
