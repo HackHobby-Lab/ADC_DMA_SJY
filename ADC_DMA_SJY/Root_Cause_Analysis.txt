@@ -1,130 +1,188 @@
 ================================================================================
-  ROOT CAUSE ANALYSIS — MAX1195ECM+D ADC Failure
+  ROOT CAUSE ANALYSIS V2 — MAX1195ECM+D ADC Failure
   Project: ADC_DMA_SJY_V6
   Date: 2026-04-04
+  IC: MAX1195ECM+D (Dual 8-Bit 40Msps ADC, 48-Pin TQFP)
+  Datasheet: Maxim 19-2410; Rev 0; 4/02
 ================================================================================
 
 SYMPTOM
 -------
-The MAX1195ECM+D dual 8-bit ADC outputs stuck values (Channel A: 187/251,
+The MAX1195ECM+D outputs stuck digital values (Channel A: 187/251,
 Channel B: 218) or all zeros. The ADC does not respond to analog input
-signals. Physical touching of input pins occasionally produces brief data
-changes but the system never reaches stable mid-scale (128) operation.
+signals. Measured reference voltages are near zero:
 
-ROOT CAUSE
-----------
-REFOUT (Pin 45) is not connected to REFIN (Pin 46). The 10K feedback
-resistor required between these two pins is missing from the PCB.
+    REFP (Pin 47) = 96.7mV   (should be ~2.012V)
+    REFN (Pin 48) = 96.7mV   (should be ~0.988V)
+    COM  (Pin 1)  = 97.7mV   (should be ~1.500V)
+    VDD  (Pin 2)  = 3.30V    (correct)
 
-MEASURED EVIDENCE
------------------
-With VDD = 3.3V, the following voltages were measured:
+================================================================================
 
-    Pin 2  (VDD)    = 3.3V      (correct)
-    Pin 45 (REFOUT) = floating  (should be ~2.048V)
-    Pin 46 (REFIN)  = floating  (should be ~2.048V)
-    Pin 47 (REFP)   = 96.7mV   (should be ~2.012V)
-    Pin 48 (REFN)   = 96.7mV   (should be ~0.988V)
-    Pin 1  (COM)    = 97.7mV   (should be ~1.500V)
+ROOT CAUSE — TWO COMBINED PCB DESIGN ERRORS
+--------------------------------------------
 
-All reference voltages are near zero. The internal reference is inactive.
+ERROR 1: REFIN, REFP, AND REFN ARE SHORTED TOGETHER
+-----------------------------------------------------
+On the PCB, REFIN (Pin 46), REFP (Pin 47), and REFN (Pin 48) are routed
+as a single copper net, connected to GND through a shared 100nF capacitor:
 
-WHY THIS IS THE ROOT CAUSE
----------------------------
-The MAX1195 internal reference operates as a feedback loop:
+    Current PCB:
+    REFIN (Pin 46) ══ REFP (Pin 47) ══ REFN (Pin 48) ── 100nF ── GND
+                   (same net, always same voltage)
 
-    1. The on-chip bandgap generates a stable 2.048V on REFOUT (Pin 45).
-    2. REFOUT must be fed back to REFIN (Pin 46) through a 10K resistor.
-    3. When REFIN receives this voltage, the internal reference buffers
-       activate and generate three critical voltages:
+This is incorrect. The MAX1195 requires REFP and REFN to be SEPARATE nodes
+at DIFFERENT voltages:
 
-           REFP = VDD/2 + VREFIN/4 = ~2.012V  (positive reference)
-           REFN = VDD/2 - VREFIN/4 = ~0.988V  (negative reference)
-           COM  = VDD/2             = ~1.500V  (common-mode output)
+    REFP = VDD/2 + VREFIN/4 = ~2.012V    (Datasheet Page 3)
+    REFN = VDD/2 - VREFIN/4 = ~0.988V    (Datasheet Page 3)
 
-    4. The ADC conversion formula depends on all three:
+The ADC conversion formula is (Datasheet Page 14, Table 1):
 
-           Digital Output = ((IN+) - (IN-)) / (REFP - REFN) x 128 + 128
+    Digital Output = ((IN+) - (IN-)) / (REFP - REFN) x 128 + 128
 
-Without the REFOUT-to-REFIN connection:
-    - The reference buffers never activate.
-    - REFP, REFN, and COM remain near 0V.
-    - The denominator (REFP - REFN) is effectively zero — the ADC has no
-      scale reference and cannot perform meaningful conversion.
-    - COM at ~0.1V instead of 1.5V means the negative inputs (INA-, INB-)
-      which are wired to COM are biased at the wrong voltage.
-    - The ADC outputs are undefined — either stuck at a digital pattern
-      determined by internal bias currents, or clipped to the rail.
+With REFP and REFN shorted:
 
-This single missing connection disables the entire analog reference chain
-and renders the ADC non-functional regardless of all other circuit
-parameters being correct.
+    REFP - REFN = 0V (always, regardless of reference configuration)
+
+The ADC is dividing by zero. It physically cannot perform a valid
+analog-to-digital conversion.
+
+Furthermore, the internal reference buffers are designed to drive REFP
+to 2.012V and REFN to 0.988V independently. When these pins are shorted,
+the two buffer outputs fight each other — one trying to source current
+to reach 2.012V while the other tries to sink current to reach 0.988V.
+The result is an undefined intermediate voltage (~97mV measured) and
+potential stress on the reference buffer circuitry.
+
+Datasheet references:
+    - Page 3: REFP output = 2.012V, REFN output = 0.988V (must differ)
+    - Page 4: Differential Reference Voltage VREF = REFP - REFN = 1.024V
+    - Page 4: REFP Input Voltage = VCOM + VREF/2
+    - Page 4: REFN Input Voltage = VCOM - VREF/2
+    - Page 6: Note 5: "REFP, REFN, and COM should be bypassed to GND
+      with a 0.1uF (min) and 2.2uF (typ) capacitor" (implies separate
+      bypass caps on separate nodes)
+
+ERROR 2: REFOUT NOT CONNECTED TO REFIN
+----------------------------------------
+REFOUT (Pin 45) is not connected to REFIN (Pin 46). Without this
+feedback path, the internal reference never activates, and COM remains
+at ~0.1V instead of VDD/2.
+
+Even if REFP and REFN were separate nodes, the reference would still be
+inactive without this connection.
+
+Datasheet references:
+    - Page 13: "In internal reference mode, connect the internal reference
+      output REFOUT to REFIN through a resistor (e.g., 10k)"
+    - Pages 2-6: Every electrical specification is stated under the test
+      condition "REFOUT connected to REFIN through a 10k resistor"
+    - Page 11: Pin 45 (REFOUT): "Internal Reference Voltage Output. May
+      be connected to REFIN through a resistor or a resistor divider."
+
+================================================================================
 
 CASCADE EFFECT
 --------------
-The missing reference caused the following observed failure chain:
+The two errors combine to completely disable the ADC analog front-end:
 
-    REFOUT disconnected from REFIN
+    REFP shorted to REFN (PCB layout error)
         |
         v
-    Internal reference buffers inactive
+    REFP - REFN = 0V (no conversion range, divides by zero)
+        |
+    REFOUT not connected to REFIN
         |
         v
-    REFP = REFN = ~0.1V (no conversion range)
-    COM = ~0.1V (no common-mode bias)
+    Internal reference buffers never activate
         |
         v
-    INA-/INB- biased at 0.1V instead of 1.5V (wired to COM)
+    COM = 0.1V instead of 1.5V
         |
         v
-    Differential inputs at wrong operating point
+    INA-/INB- biased at 0.1V (wired to COM) instead of VDD/2
         |
         v
-    ADC outputs stuck at fixed digital codes (187/251/218)
+    Differential inputs at completely wrong operating point
+        |
+        v
+    ADC outputs stuck at meaningless fixed digital codes
 
-SOLUTION
---------
-Solder a 10K resistor between REFOUT (Pin 45) and REFIN (Pin 46).
-Solder a 100nF capacitor from REFIN (Pin 46) to GND for noise filtering.
+================================================================================
 
-    REFOUT (Pin 45) ---- 10K ---- REFIN (Pin 46)
-                                      |
-                                    100nF
-                                      |
-                                     GND
+REQUIRED PCB REWORK
+-------------------
 
-Additionally, to set the correct DC bias on the positive analog inputs
-(which are AC-coupled from the ADE-11X+ mixer IF outputs through 680 ohm):
+STEP 1: Cut traces to separate REFIN, REFP, and REFN into three
+        independent nodes. All three pins must be isolated from each
+        other on the PCB.
 
-    INA+ (Pin 4) ---- 100K ---- COM (Pin 1)
-    INB+ (Pin 9) ---- 100K ---- COM (Pin 1)
+STEP 2: Add individual bypass capacitors on each separated node:
 
-EXPECTED RESULT AFTER FIX
---------------------------
-Reference voltages:
-    REFOUT = ~2.048V
-    REFIN  = ~2.048V
-    REFP   = ~2.012V
-    REFN   = ~0.988V
-    COM    = ~1.500V
+        REFIN (Pin 46) ── 100nF ── GND
+        REFP  (Pin 47) ── 100nF ── GND   (2.2uF in parallel recommended)
+        REFN  (Pin 48) ── 100nF ── GND   (2.2uF in parallel recommended)
+        COM   (Pin 1)  ── 100nF ── GND   (2.2uF in parallel recommended)
+                                          (COM bypass may already exist)
 
-ADC operation (no RF signal):
-    Channel A = ~128 +/- noise
-    Channel B = ~128 +/- noise
+STEP 3: Connect REFOUT to REFIN through a 10K resistor:
 
-ADC operation (1090 MHz RF signal present):
-    Channel A = 0-255 range, varying with signal
-    Channel B = 0-255 range, varying with signal
+        REFOUT (Pin 45) ── 10K ── REFIN (Pin 46)
 
-REFERENCE
----------
-MAX1195ECM+D Datasheet, Page 10 (Pin Description), Page 13 (Analog Inputs
-and Reference Configurations):
+STEP 4: Verify DC bias on positive analog inputs. After reference
+        activates, COM will output ~1.5V. Since INA- and INB- are
+        wired to COM, they will be correctly biased. Add 100K from
+        INA+ (Pin 4) and INB+ (Pin 9) to COM (Pin 1) for DC bias
+        on the positive inputs.
 
-    "In internal reference mode, connect the internal reference output
-     REFOUT to REFIN through a resistor (e.g., 10K)."
+CORRECTED SCHEMATIC (reference section):
 
-    "For stability and noise-filtering purposes, bypass REFIN with a
-     >10nF capacitor to GND."
+        REFOUT (Pin 45) ── 10K ──┬── REFIN (Pin 46)
+                                 |
+                               100nF
+                                 |
+                                GND
+
+        REFP (Pin 47) ──┬── 100nF ── GND
+                        └── 2.2uF ── GND
+
+        REFN (Pin 48) ──┬── 100nF ── GND
+                        └── 2.2uF ── GND
+
+        COM (Pin 1) ──┬── 100nF ── GND
+                      └── 2.2uF ── GND
+
+================================================================================
+
+EXPECTED MEASUREMENTS AFTER REWORK
+-----------------------------------
+
+    REFOUT (Pin 45) = ~2.048V
+    REFIN  (Pin 46) = ~2.048V
+    REFP   (Pin 47) = ~2.012V  (separate node, independently driven)
+    REFN   (Pin 48) = ~0.988V  (separate node, independently driven)
+    COM    (Pin 1)  = ~1.500V
+    INA-   (Pin 5)  = ~1.500V  (wired to COM)
+    INB-   (Pin 8)  = ~1.500V  (wired to COM)
+
+    REFP - REFN = 1.024V (valid conversion range)
+
+    ADC output with no signal: Channel A = ~128, Channel B = ~128
+    ADC output with signal:    0-255 range, varying with RF input
+
+================================================================================
+
+DATASHEET PAGE INDEX
+--------------------
+    Page 1   — Pin configuration diagram (48-pin TQFP pinout)
+    Page 2-6 — Electrical characteristics (all specs assume REFOUT
+               connected to REFIN through 10K)
+    Page 3   — REFP/REFN/COM voltage specifications
+    Page 4   — Differential reference voltage, COM voltage
+    Page 6   — Note 4 (REFIN/REFOUT bypass), Note 5 (REFP/REFN/COM bypass)
+    Page 10  — Pin description table (Pin 1: COM, Pin 45-48: reference)
+    Page 13  — Reference configuration modes (internal, buffered, unbuffered)
+    Page 14  — Output code table (conversion formula)
 
 ================================================================================
