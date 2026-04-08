@@ -1,0 +1,271 @@
+================================================================================
+  ADF4351 Register Fix Report
+  Project: ADC_DMA_SJY_V6
+  Date: 2026-04-06
+  File Modified: Core/Src/main.c
+================================================================================
+
+SYSTEM OVERVIEW
+---------------
+Dual-band ADS-B receiver with two ADF4351 frequency synthesizers:
+
+  ADF4351 #1 (U3) — 1090 MHz LO (Mode S / ADS-B)
+    SPI Pins: PA4 (LE), PA5 (CLK), PA7 (DATA), PC4 (CE)
+    RF Chain: MMCX -> SF2321D (SAW filter) -> TQL9092 (LNA) -> ADE-11X+ mixer
+    Mixer IF -> MAX1195 Channel A (INA+/INA-)
+
+  ADF4351 #2 (U4) — 978 MHz LO (UAT)
+    SPI Pins: PB12 (LE), PB13 (CLK), PB15 (DATA), PE14 (CE)
+    RF Chain: MMCX -> AFII-TC-0015 (filter) -> ADE-11X+ mixer
+    Mixer IF -> MAX1195 Channel B (INB+/INB-)
+
+  Reference: 25 MHz from SI5351A (CLK1 for U3, CLK2 for U4)
+
+================================================================================
+
+BUG 1 (CRITICAL): FEEDBACK SELECT — BOTH ADFs
+----------------------------------------------
+Register: R4 (Register 4), Bit DB23 (Feedback Select)
+
+BEFORE: R4 = 0x002C803C  ->  DB23 = 0 (Divided feedback)
+AFTER:  R4 = 0x00AC803C  ->  DB23 = 1 (Fundamental feedback)
+
+Problem:
+  With divided feedback (DB23=0), the N counter receives the signal
+  AFTER the RF output divider. The PLL equation becomes:
+
+    RFOUT = fPFD x (INT + FRAC/MOD)
+    RFOUT = 25 x (174 + 2/5) = 4360 MHz
+
+  But RFOUT is after the divide-by-4, so the VCO would need to be
+  4360 x 4 = 17,440 MHz. The VCO maximum is 4400 MHz.
+  IMPOSSIBLE. The PLL cannot lock.
+
+Fix:
+  With fundamental feedback (DB23=1), the N counter receives the
+  VCO output directly:
+
+    VCO = fPFD x (INT + FRAC/MOD) = 25 x 174.4 = 4360 MHz
+    RFOUT = VCO / 4 = 1090 MHz
+
+  VCO = 4360 MHz is within the 2200-4400 MHz range. PLL locks.
+
+================================================================================
+
+BUG 2 (CRITICAL): PRESCALER — BOTH ADFs
+----------------------------------------
+Register: R1 (Register 1), Bit DB27 (Prescaler)
+
+BEFORE: R1 had DB27 = 0  ->  Prescaler = 4/5
+AFTER:  R1 has DB27 = 1  ->  Prescaler = 8/9
+
+Problem:
+  ADF4351 datasheet (page 18) states:
+    "When the prescaler is set to 4/5, the maximum RF frequency
+    allowed is 3.6 GHz. Therefore, when operating the ADF4351
+    above 3.6 GHz, the prescaler must be set to 8/9."
+
+  U3 VCO = 4360 MHz > 3600 MHz  ->  4/5 prescaler cannot handle this
+  U4 VCO = 3912 MHz > 3600 MHz  ->  4/5 prescaler cannot handle this
+
+  Both PLLs were overdriving the prescaler. PLL cannot lock.
+
+Fix:
+  Set prescaler to 8/9 (DB27=1). With 8/9 prescaler, minimum
+  INT = 75. Both INT values (174 and 156) exceed 75.
+
+  Note: The original code comment said "prescaler 8/9" but the
+  actual register bit was 0 (4/5). The comment was correct in
+  intent but the register value was wrong.
+
+================================================================================
+
+BUG 3 (MODERATE): PHASE ADJUST ENABLED AT INIT
+------------------------------------------------
+Register: R1 (Register 1), Bit DB28 (Phase Adjust)
+
+BEFORE: R1 had DB28 = 1  ->  Phase Adjust ON
+AFTER:  R1 has DB28 = 0  ->  Phase Adjust OFF
+
+Problem:
+  ADF4351 datasheet (page 18) states:
+    "When phase adjustment is enabled (Bit DB28 is set to 1), the
+    part does not perform VCO band selection or phase resync when
+    Register 0 is updated."
+
+  At initial power-up, VCO band selection is required to find the
+  correct sub-band within the VCO's 2200-4400 MHz range. With
+  phase adjust ON, band selection is skipped when R0 is written
+  during the initialization sequence. The VCO may start in the
+  wrong band and fail to lock.
+
+Fix:
+  Set DB28=0 for initial programming so VCO band selection runs
+  normally when R0 is written.
+
+================================================================================
+
+BUG 4: BOTH ADFs PROGRAMMED TO SAME FREQUENCY
+----------------------------------------------
+BEFORE: Both ADF4351 #1 and #2 received identical register values
+        (both configured for 1090 MHz).
+
+AFTER:  Each ADF4351 receives frequency-specific R1 and R0 values.
+        R5, R4, R3, R2 are common (same reference, divider, etc.).
+
+================================================================================
+
+CORRECTED REGISTER VALUES
+-------------------------
+
+Common registers (both ADFs):
+  R5 = 0x00580005   LD pin = digital lock detect
+  R4 = 0x00AC803C   RF div=4, feedback=fundamental, band sel=200,
+                     RF out enable, +5 dBm
+  R3 = 0x000004B3   clock divider = 150, ABP = 6ns (frac-N)
+  R2 = 0x18004E42   mux = digital lock detect, CP = 2.5 mA,
+                     PD polarity = positive, R = 1, low noise mode
+
+ADF4351 #1 (U3) — 1090 MHz:
+  R1 = 0x08008029   prescaler 8/9, phase = 1, MOD = 5
+  R0 = 0x00570010   INT = 174, FRAC = 2
+
+  Frequency calculation:
+    fPFD = 25 MHz / 1 = 25 MHz
+    VCO  = 25 x (174 + 2/5) = 25 x 174.4 = 4360 MHz
+    RFOUT = 4360 / 4 = 1090 MHz
+
+ADF4351 #2 (U4) — 978 MHz:
+  R1 = 0x080080C9   prescaler 8/9, phase = 1, MOD = 25
+  R0 = 0x004E0060   INT = 156, FRAC = 12
+
+  Frequency calculation:
+    fPFD = 25 MHz / 1 = 25 MHz
+    VCO  = 25 x (156 + 12/25) = 25 x 156.48 = 3912 MHz
+    RFOUT = 3912 / 4 = 978 MHz
+
+================================================================================
+
+REGISTER BIT-BY-BIT DECODE
+---------------------------
+
+--- R5 = 0x00580005 (unchanged) ---
+  DB[2:0]   = 101     Register 5
+  DB[21:19] = 011     Reserved (correct per datasheet)
+  DB[23:22] = 01      LD pin = digital lock detect
+
+--- R4 = 0x00AC803C (changed from 0x002C803C) ---
+  DB[2:0]   = 100     Register 4
+  DB[4:3]   = 11      Output power = +5 dBm
+  DB5       = 1       RF output enabled
+  DB[7:6]   = 00      AUX output power = -4 dBm
+  DB8       = 0       AUX output disabled
+  DB9       = 0       AUX output select = divided
+  DB10      = 0       MTLD disabled
+  DB11      = 0       VCO powered up
+  DB[19:12] = 200     Band select clock divider = 200
+  DB[22:20] = 010     RF divider = divide-by-4
+  DB23      = 1       Feedback select = FUNDAMENTAL  ** FIXED **
+
+--- R3 = 0x000004B3 (unchanged) ---
+  DB[2:0]   = 011     Register 3
+  DB[14:3]  = 150     Clock divider value = 150
+  DB[16:15] = 00      Clock divider off
+  DB18      = 0       CSR disabled
+  DB21      = 0       Charge cancel disabled
+  DB22      = 0       ABP = 6ns (frac-N recommended)
+  DB23      = 0       Band select clock mode = low
+
+--- R2 = 0x18004E42 (unchanged) ---
+  DB[2:0]   = 010     Register 2
+  DB3       = 0       Counter reset disabled
+  DB4       = 0       CP three-state disabled
+  DB5       = 0       Power-down disabled
+  DB6       = 1       PD polarity = positive
+  DB7       = 0       LDP = 10ns (frac-N)
+  DB8       = 0       LDF = frac-N
+  DB[12:9]  = 0111    CP current = 2.50 mA
+  DB13      = 0       Double buffer disabled
+  DB[23:14] = 1       R counter = 1 (fPFD = 25 MHz)
+  DB24      = 0       RDIV2 disabled
+  DB25      = 0       Reference doubler disabled
+  DB[28:26] = 110     MUXOUT = digital lock detect
+  DB[30:29] = 00      Low noise mode
+
+--- R1 for 1090 MHz = 0x08008029 (changed from 0x10008029) ---
+  DB[2:0]   = 001     Register 1
+  DB[14:3]  = 5       MOD = 5
+  DB[26:15] = 1       Phase = 1 (recommended)
+  DB27      = 1       Prescaler = 8/9  ** FIXED **
+  DB28      = 0       Phase adjust = OFF  ** FIXED **
+
+--- R1 for 978 MHz = 0x080080C9 (new) ---
+  DB[2:0]   = 001     Register 1
+  DB[14:3]  = 25      MOD = 25
+  DB[26:15] = 1       Phase = 1 (recommended)
+  DB27      = 1       Prescaler = 8/9
+  DB28      = 0       Phase adjust = OFF
+
+--- R0 for 1090 MHz = 0x00570010 (unchanged) ---
+  DB[2:0]   = 000     Register 0
+  DB[14:3]  = 2       FRAC = 2
+  DB[30:15] = 174     INT = 174
+
+--- R0 for 978 MHz = 0x004E0060 (new) ---
+  DB[2:0]   = 000     Register 0
+  DB[14:3]  = 12      FRAC = 12
+  DB[30:15] = 156     INT = 156
+
+================================================================================
+
+SPI PROTOCOL VERIFICATION
+-------------------------
+The bit-bang SPI in ADF4351_WriteReg() is correct:
+  - LE pulled LOW to start transaction
+  - 32 bits clocked MSB first
+  - Data set before CLK rising edge (matches datasheet Figure 2)
+  - LE pulsed HIGH to latch into target register
+  - Write order R5->R4->R3->R2->R1->R0 (matches datasheet page 20)
+  - bb_delay() provides ~30-50ns per step (exceeds 25ns min timing)
+
+================================================================================
+
+IMPACT SUMMARY
+--------------
+Before these fixes:
+  - Both ADF4351 PLLs could NOT lock (feedback/prescaler errors)
+  - No valid LO signal at either 1090 MHz or 978 MHz
+  - ADE-11X+ mixers had no LO -> no downconversion
+  - MAX1195 ADC received no baseband signal
+  - U4 was programmed for 1090 MHz instead of 978 MHz
+
+After these fixes:
+  - U3 ADF4351 locks to 1090 MHz (verified by calculation)
+  - U4 ADF4351 locks to 978 MHz (verified by calculation)
+  - Both mixers receive correct LO frequencies
+  - RF signals at 1090/978 MHz will be downconverted to baseband
+
+Remaining hardware issue (PCB rework, not firmware):
+  - MAX1195 REFIN/REFP/REFN are shorted on PCB (must be separated)
+  - REFOUT must be connected to REFIN through 10K resistor
+  - See Root_Cause_Analysis.txt for full details
+
+================================================================================
+
+VERIFICATION STEPS AFTER FLASHING
+----------------------------------
+1. Check ADF4351 lock detect pins (LD) — should go HIGH on both
+   chips within ~1ms of power-up.
+
+2. If LD pins are accessible via MUXOUT (configured as digital lock
+   detect in R2), measure with oscilloscope or multimeter.
+
+3. If available, use a spectrum analyzer on the RFOUTA+ output of
+   each ADF4351 to verify:
+     U3: tone at 1090 MHz, approximately +5 dBm
+     U4: tone at 978 MHz, approximately +5 dBm
+
+4. ADC will still show stuck values until MAX1195 reference circuit
+   is reworked on the PCB.
+
+================================================================================

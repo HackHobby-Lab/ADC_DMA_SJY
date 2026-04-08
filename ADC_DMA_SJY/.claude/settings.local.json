@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pdftotext \"/c/Users/HP/Documents/GitHub/ADC_DMA_SJY_V6/ADC_DMA_SJY/ADE-11X+.pdf\" -)",
+      "Bash(pdftotext:*)",
+      "Bash(python -c \"from reportlab.lib.pagesizes import A4; print\\('reportlab available'\\)\")",
+      "Bash(python -c \"from fpdf import FPDF; print\\('fpdf available'\\)\")",
+      "Bash(pip install:*)",
+      "Bash(python:*)"
+    ]
+  }
+}

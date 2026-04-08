@@ -157,6 +157,11 @@ static void ADF4351_WriteReg(GPIO_TypeDef *le_port, uint16_t le_pin,
                              GPIO_TypeDef *clk_port, uint16_t clk_pin,
                              GPIO_TypeDef *dat_port, uint16_t dat_pin,
                              uint32_t val);
+static void ADF4351_ProgramRegs(GPIO_TypeDef *le_port, uint16_t le_pin,
+                               GPIO_TypeDef *clk_port, uint16_t clk_pin,
+                               GPIO_TypeDef *dat_port, uint16_t dat_pin,
+                               GPIO_TypeDef *ce_port,  uint16_t ce_pin,
+                               uint32_t r1, uint32_t r0);
 static void ADF4351_Init(void);
 static void TIM2_DMA_Init(void);
 static uint8_t reverse_bits(uint8_t b);
@@ -278,46 +283,67 @@ static void ADF4351_WriteReg(GPIO_TypeDef *le_port, uint16_t le_pin,
   le_port->BSRR = (uint32_t)le_pin << 16;
 }
 
-static void ADF4351_Program(GPIO_TypeDef *le_port, uint16_t le_pin,
-                            GPIO_TypeDef *clk_port, uint16_t clk_pin,
-                            GPIO_TypeDef *dat_port, uint16_t dat_pin,
-                            GPIO_TypeDef *ce_port,  uint16_t ce_pin)
+static void ADF4351_ProgramRegs(GPIO_TypeDef *le_port, uint16_t le_pin,
+                               GPIO_TypeDef *clk_port, uint16_t clk_pin,
+                               GPIO_TypeDef *dat_port, uint16_t dat_pin,
+                               GPIO_TypeDef *ce_port,  uint16_t ce_pin,
+                               uint32_t r1, uint32_t r0)
 {
   /* CE high — enable chip */
   ce_port->BSRR = ce_pin;
   HAL_Delay(5);
 
-  /*  Registers for 1090 MHz (25 MHz ref, RF div=4, INT=174, FRAC=2, MOD=5)
+  /*  Common registers (25 MHz ref, RF div=4, fundamental feedback)
    *  Written R5 → R0 per datasheet requirement.
    *
    *  R5 = 0x00580005   LD pin = digital lock detect
-   *  R4 = 0x002C803C   RF div=4, band sel=200, RF out enable, +5 dBm
-   *  R3 = 0x000004B3   clock divider = 150
-   *  R2 = 0x18004E42   mux=digi-LD, CP=2.5mA, PD pol+, R=1
-   *  R1 = 0x10008029   prescaler 8/9, phase=1, MOD=5
-   *  R0 = 0x00570010   INT=174, FRAC=2
+   *  R4 = 0x00AC803C   RF div=4, feedback=fundamental, band sel=200,
+   *                     RF out enable, +5 dBm
+   *  R3 = 0x000004B3   clock divider = 150, ABP=6ns (frac-N)
+   *  R2 = 0x18004E42   mux=digi-LD, CP=2.5mA, PD pol+, R=1, low noise
+   *  R1 and R0 are frequency-specific (passed as parameters).
    */
   ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x00580005);
-  ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x002C803C);
+  ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x00AC803C);
   ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x000004B3);
   ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x18004E42);
-  ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x10008029);
-  ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, 0x00570010);
+  ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, r1);
+  ADF4351_WriteReg(le_port, le_pin, clk_port, clk_pin, dat_port, dat_pin, r0);
 }
 
 static void ADF4351_Init(void)
 {
-  /* Program ADF4351 #1 */
-  ADF4351_Program(ADF1_LE_PORT, ADF1_LE_PIN,
-                  ADF1_CLK_PORT, ADF1_CLK_PIN,
-                  ADF1_DAT_PORT, ADF1_DAT_PIN,
-                  ADF1_CE_PORT,  ADF1_CE_PIN);
+  /* ----------------------------------------------------------------
+   *  ADF4351 #1 (U3) — 1090 MHz LO
+   *
+   *  fPFD = 25 MHz (R=1, no doubler, no div2)
+   *  VCO  = 25 × (174 + 2/5) = 4360 MHz
+   *  RFOUT = 4360 / 4 = 1090 MHz
+   *
+   *  R1 = 0x08008029   prescaler 8/9, phase=1, MOD=5
+   *  R0 = 0x00570010   INT=174, FRAC=2
+   * ---------------------------------------------------------------- */
+  ADF4351_ProgramRegs(ADF1_LE_PORT, ADF1_LE_PIN,
+                      ADF1_CLK_PORT, ADF1_CLK_PIN,
+                      ADF1_DAT_PORT, ADF1_DAT_PIN,
+                      ADF1_CE_PORT,  ADF1_CE_PIN,
+                      0x08008029, 0x00570010);
 
-  /* Program ADF4351 #2 */
-  ADF4351_Program(ADF2_LE_PORT, ADF2_LE_PIN,
-                  ADF2_CLK_PORT, ADF2_CLK_PIN,
-                  ADF2_DAT_PORT, ADF2_DAT_PIN,
-                  ADF2_CE_PORT,  ADF2_CE_PIN);
+  /* ----------------------------------------------------------------
+   *  ADF4351 #2 (U4) — 978 MHz LO
+   *
+   *  fPFD = 25 MHz (R=1, no doubler, no div2)
+   *  VCO  = 25 × (156 + 12/25) = 3912 MHz
+   *  RFOUT = 3912 / 4 = 978 MHz
+   *
+   *  R1 = 0x080080C9   prescaler 8/9, phase=1, MOD=25
+   *  R0 = 0x004E0060   INT=156, FRAC=12
+   * ---------------------------------------------------------------- */
+  ADF4351_ProgramRegs(ADF2_LE_PORT, ADF2_LE_PIN,
+                      ADF2_CLK_PORT, ADF2_CLK_PIN,
+                      ADF2_DAT_PORT, ADF2_DAT_PIN,
+                      ADF2_CE_PORT,  ADF2_CE_PIN,
+                      0x080080C9, 0x004E0060);
 }
 
 /* ================================================================
