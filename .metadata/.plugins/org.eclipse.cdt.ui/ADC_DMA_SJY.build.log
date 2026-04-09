@@ -1,10 +1,18 @@
-13:39:12 **** Incremental Build of configuration Debug for project ADC_DMA_SJY ****
+18:05:48 **** Incremental Build of configuration Debug for project ADC_DMA_SJY ****
 make -j12 all 
+arm-none-eabi-gcc "../Core/Src/adsb_1090.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/adsb_1090.d" -MT"Core/Src/adsb_1090.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/adsb_1090.o"
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m7 -std=gnu11 -g3 -DDEBUG -DUSE_PWR_LDO_SUPPLY -DUSE_HAL_DRIVER -DSTM32H743xx -c -I../Core/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc -I../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32H7xx/Include -I../Drivers/CMSIS/Include -I../USB_DEVICE/App -I../USB_DEVICE/Target -I../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
+arm-none-eabi-gcc -o "ADC_DMA_SJY.elf" @"objects.list"   -mcpu=cortex-m7 -T"E:\STM32-Proj\ADC_DMA_SJY\ADC_DMA_SJY\STM32H743VITX_FLASH.ld" --specs=nosys.specs -Wl,-Map="ADC_DMA_SJY.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: ADC_DMA_SJY.elf
+ 
 arm-none-eabi-size  ADC_DMA_SJY.elf 
+arm-none-eabi-objdump -h -S ADC_DMA_SJY.elf  > "ADC_DMA_SJY.list"
    text	   data	    bss	    dec	    hex	filename
-  54768	    340	  15644	  70752	  11460	ADC_DMA_SJY.elf
+  62156	    348	  69132	 131636	  20234	ADC_DMA_SJY.elf
 Finished building: default.size.stdout
  
+Finished building: ADC_DMA_SJY.list
+ 
 
-13:39:14 Build Finished. 0 errors, 0 warnings. (took 1s.743ms)
+18:05:51 Build Finished. 0 errors, 0 warnings. (took 2s.126ms)
 

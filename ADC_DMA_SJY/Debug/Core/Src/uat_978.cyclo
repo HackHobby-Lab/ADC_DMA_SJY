@@ -1,0 +1,10 @@
+../Core/Src/uat_978.c:68:17:crc16_ccitt	4
+../Core/Src/uat_978.c:90:6:uat978_init	1
+../Core/Src/uat_978.c:95:13:enqueue	2
+../Core/Src/uat_978.c:103:5:uat978_get_msg	2
+../Core/Src/uat_978.c:122:13:fm_discriminate	2
+../Core/Src/uat_978.c:137:13:recover_bits	4
+../Core/Src/uat_978.c:159:17:correlate_sync	3
+../Core/Src/uat_978.c:173:13:bits_to_bytes	3
+../Core/Src/uat_978.c:197:13:parse_uat_adsb	8
+../Core/Src/uat_978.c:261:6:uat978_process	14

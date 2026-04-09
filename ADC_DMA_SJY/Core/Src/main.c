@@ -14,7 +14,7 @@
   * MAX1195 pin mapping:
   *   Channel B: D0B-D7B → PD0-PD7  (straight)
   *   Channel A: D0A-D7A → PD15-PD8 (bit-reversed)
-  *   ADC_CLK:   PA0 (TIM2_CH1 PWM, 2 MHz)
+  *   ADC_CLK:   PA0 (TIM2_CH1 PWM, 8 MHz)
   *
   * !! VERIFY PIN ASSIGNMENTS BELOW AGAINST YOUR SCHEMATIC !!
   ******************************************************************************
@@ -27,6 +27,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "usbd_cdc_if.h"
+#include "adsb_1090.h"
+#include "uat_978.h"
 #include <string.h>
 #include <stdio.h>
 /* USER CODE END Includes */
@@ -38,7 +40,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define DMA_BUF_SIZE     1024U
+#define DMA_BUF_SIZE     8192U
 #define HALF_BUF_SIZE    (DMA_BUF_SIZE / 2U)
 
 /* ========================================================================== */
@@ -50,7 +52,7 @@
 #define ADF1_CE_PORT    GPIOB
 #define ADF1_CE_PIN     GPIO_PIN_3
 #define ADF1_CSN_PORT   GPIOA
-#define ADF1_CSN_PIN    GPIO_PIN_1    /* active-low latch enable (LE) */
+#define ADF1_CSN_PIN    GPIO_PIN_1    /* active-low latch cenable (LE) */
 #define ADF1_SCK_PORT   GPIOA
 #define ADF1_SCK_PIN    GPIO_PIN_2
 #define ADF1_MOSI_PORT  GPIOA
@@ -92,14 +94,17 @@ DMA_HandleTypeDef  hdma_tim2_up;
 __attribute__((section(".dma_buffer"), aligned(4)))
 static volatile uint32_t dma_buf[DMA_BUF_SIZE];
 
-/* Ping-pong output buffers (interleaved chA,chB pairs) */
-static uint8_t out_buf[2][HALF_BUF_SIZE * 2];
-static volatile uint8_t out_ready;
+/* DMA processing flags (set in ISR, cleared in main loop) */
+static volatile uint8_t dma_process_flags;
 
-/* ADF4351 register values for 1090 MHz output
+/* Channel sample buffers (extracted from GPIOD IDR in main loop) */
+static uint8_t ch_a_buf[HALF_BUF_SIZE];  /* 1090 MHz channel (PD15:8 bit-reversed) */
+static uint8_t ch_b_buf[HALF_BUF_SIZE];  /* 978 MHz channel  (PD7:0 straight)      */
+
+/* ADF4351 #1 register values — 1090 MHz LO
  * VCO = 2180 MHz (÷2 → 1090 MHz), PFD = 25 MHz
- * INT=87, FRAC=1, MOD=5 → 25 × (87 + 1/5) × ½ = 1090 MHz */
-static const uint32_t adf4351_regs[6] = {
+ * INT=87, FRAC=1, MOD=5 → 25 × (87 + 1/5) / 2 = 1090 MHz */
+static const uint32_t adf4351_1090_regs[6] = {
   /* R5 */ 0x00580005,
   /* R4 */ 0x0095003C,   /* feedback=fundamental, div=2, RF_EN, +5dBm */
   /* R3 */ 0x000004B3,
@@ -108,16 +113,17 @@ static const uint32_t adf4351_regs[6] = {
   /* R0 */ 0x002B8008,   /* INT=87, FRAC=1 */
 };
 
-/* 64-point sine wave for DAC test signal */
-static const uint16_t sine_lut[64] = {
-  2048,2249,2447,2642,2831,3013,3185,3346,
-  3495,3630,3750,3853,3939,4007,4056,4085,
-  4095,4085,4056,4007,3939,3853,3750,3630,
-  3495,3346,3185,3013,2831,2642,2447,2249,
-  2048,1847,1649,1454,1265,1083, 911, 750,
-   601, 466, 346, 243, 157,  89,  40,  11,
-     0,  11,  40,  89, 157, 243, 346, 466,
-   601, 750, 911,1083,1265,1454,1649,1847
+/* ADF4351 #2 register values — 976 MHz LO (2 MHz IF offset for UAT FM demod)
+ * VCO = 3904 MHz (÷4 → 976 MHz), PFD = 25 MHz
+ * INT=156, FRAC=4, MOD=25 → 25 × (156 + 4/25) / 4 = 976 MHz
+ * IF = 978 - 976 = 2 MHz (needed for real-only FM discriminator) */
+static const uint32_t adf4351_976_regs[6] = {
+  /* R5 */ 0x00580005,
+  /* R4 */ 0x00A5003C,   /* feedback=fundamental, div=4, RF_EN, +5dBm */
+  /* R3 */ 0x000004B3,
+  /* R2 */ 0x18004E42,   /* low noise, MUXOUT=LD, R=1, CP=2.5mA, PD_POL=pos */
+  /* R1 */ 0x080080C9,   /* 8/9 prescaler, MOD=25, phase=1 */
+  /* R0 */ 0x004E0020,   /* INT=156, FRAC=4 */
 };
 /* USER CODE END PV */
 
@@ -128,12 +134,14 @@ static void MX_GPIO_Init(void);
 /* USER CODE BEGIN PFP */
 static void MX_TIM2_Init(void);
 static void MX_DMA_Init(void);
-static void DAC1_Init_Direct(void);
 static void RF_GPIO_Init(void);
 static void SI5351_Init(void);
-static void ADF4351_Init(int which);
+static void ADF4351_Init(int which, const uint32_t *regs);
 static void DMA_HalfCplt(DMA_HandleTypeDef *hdma);
 static void DMA_CpltCallback(DMA_HandleTypeDef *hdma);
+static void process_half_buffer(const volatile uint32_t *src, uint32_t count);
+static void output_adsb_msg(const adsb_msg_t *m);
+static void output_uat_msg(const uat_msg_t *m);
 
 static inline uint8_t bit_reverse_8(uint8_t b)
 {
@@ -241,7 +249,15 @@ static void adf4351_write_reg(int which, uint32_t val)
 }
 
 /* ========================================================================== */
-/*  SI5351A Init — output 25 MHz on CLK0 and CLK1 for ADF4351 REFIN          */
+/*  SI5351A Init                                                              */
+/*    CLK0 = 25 MHz → ADF4351 #1 REFIN (1090 MHz PLL)                       */
+/*    CLK1 = 25 MHz → ADF4351 #2 REFIN (976 MHz PLL)                        */
+/*    CLK2 =  8 MHz → MAX1195 ADC_CLK  (8 MSPS sampling)                    */
+/*                                                                            */
+/*  PLL A: 25 MHz × 32 = 800 MHz (integer multiply, all dividers integer)    */
+/*    MS0: 800 / 32  = 25 MHz                                                */
+/*    MS1: 800 / 32  = 25 MHz                                                */
+/*    MS2: 800 / 100 =  8 MHz                                                */
 /* ========================================================================== */
 
 static void SI5351_Init(void)
@@ -253,56 +269,70 @@ static void SI5351_Init(void)
   for (uint8_t i = 16; i <= 23; i++)
     si5351_write(i, 0x80);
 
-  /* PLL A: 25 MHz × 36 = 900 MHz
-   * a=36, b=0, c=1 → P1=128×36−512=4096, P2=0, P3=1 */
+  /* PLL A: 25 MHz × 32 = 800 MHz
+   * a=32, b=0, c=1 → P1 = 128×32 − 512 = 3584 = 0x0E00, P2=0, P3=1 */
   si5351_write(26, 0x00); /* MSNA_P3[15:8] */
   si5351_write(27, 0x01); /* MSNA_P3[7:0]  */
   si5351_write(28, 0x00); /* MSNA_P1[17:16] */
-  si5351_write(29, 0x10); /* MSNA_P1[15:8] = 0x10 (4096 >> 8) */
+  si5351_write(29, 0x0E); /* MSNA_P1[15:8] = 0x0E */
   si5351_write(30, 0x00); /* MSNA_P1[7:0]  */
   si5351_write(31, 0x00); /* MSNA_P3[19:16] | MSNA_P2[19:16] */
   si5351_write(32, 0x00); /* MSNA_P2[15:8] */
   si5351_write(33, 0x00); /* MSNA_P2[7:0]  */
 
-  /* Multisynth 0: 900 MHz / 36 = 25 MHz (same divider as PLL) */
+  /* Multisynth 0: 800 / 32 = 25 MHz
+   * a=32, P1 = 128×32 − 512 = 3584 = 0x0E00 */
   si5351_write(42, 0x00); /* MS0_P3[15:8] */
   si5351_write(43, 0x01); /* MS0_P3[7:0]  */
   si5351_write(44, 0x00); /* R0_DIV=0, MS0_P1[17:16] */
-  si5351_write(45, 0x10); /* MS0_P1[15:8] */
+  si5351_write(45, 0x0E); /* MS0_P1[15:8] */
   si5351_write(46, 0x00); /* MS0_P1[7:0]  */
   si5351_write(47, 0x00);
   si5351_write(48, 0x00);
   si5351_write(49, 0x00);
 
-  /* Multisynth 1: same as MS0 → 25 MHz on CLK1 */
+  /* Multisynth 1: 800 / 32 = 25 MHz (same as MS0) */
   si5351_write(50, 0x00);
   si5351_write(51, 0x01);
   si5351_write(52, 0x00);
-  si5351_write(53, 0x10);
+  si5351_write(53, 0x0E);
   si5351_write(54, 0x00);
   si5351_write(55, 0x00);
   si5351_write(56, 0x00);
   si5351_write(57, 0x00);
 
+  /* Multisynth 2: 800 / 100 = 8 MHz
+   * a=100, P1 = 128×100 − 512 = 12288 = 0x3000 */
+  si5351_write(58, 0x00); /* MS2_P3[15:8] */
+  si5351_write(59, 0x01); /* MS2_P3[7:0]  */
+  si5351_write(60, 0x00); /* R2_DIV=0, MS2_P1[17:16] */
+  si5351_write(61, 0x30); /* MS2_P1[15:8] */
+  si5351_write(62, 0x00); /* MS2_P1[7:0]  */
+  si5351_write(63, 0x00);
+  si5351_write(64, 0x00);
+  si5351_write(65, 0x00);
+
   /* CLK0 control: PLLA, MS0 source, 8 mA drive, powered on */
   si5351_write(16, 0x0F);
   /* CLK1 control: PLLA, MS1 source, 8 mA drive, powered on */
   si5351_write(17, 0x0F);
+  /* CLK2 control: PLLA, MS2 source, 8 mA drive, powered on */
+  si5351_write(18, 0x0F);
 
   /* Reset PLLs */
   si5351_write(177, 0xA0);
 
-  /* Enable CLK0 and CLK1 only */
-  si5351_write(3, 0xFC);
+  /* Enable CLK0, CLK1, and CLK2 (mask = 0xF8 → bits 0,1,2 enabled) */
+  si5351_write(3, 0xF8);
 
   HAL_Delay(10);
 }
 
 /* ========================================================================== */
-/*  ADF4351 Init — program for 1090 MHz output                               */
+/*  ADF4351 Init — program the specified PLL with the given register set      */
 /* ========================================================================== */
 
-static void ADF4351_Init(int which)
+static void ADF4351_Init(int which, const uint32_t *regs)
 {
   /* Assert CE high to enable the chip */
   if (which == 1)
@@ -314,7 +344,7 @@ static void ADF4351_Init(int which)
 
   /* Write registers R5→R4→R3→R2→R1→R0 (must be in this order) */
   for (int i = 0; i < 6; i++)
-    adf4351_write_reg(which, adf4351_regs[i]);
+    adf4351_write_reg(which, regs[i]);
 
   HAL_Delay(5);
 }
@@ -380,33 +410,144 @@ static void RF_GPIO_Init(void)
 }
 
 /* ========================================================================== */
-/*  DMA + channel extraction                                                  */
+/*  DMA callbacks — minimal ISR work, just set flags                          */
 /* ========================================================================== */
-
-static void extract_channels(const volatile uint32_t *src, uint8_t *dst, uint32_t count)
-{
-  for (uint32_t i = 0; i < count; i++)
-  {
-    uint32_t raw = src[i];
-    uint8_t chB  = (uint8_t)(raw & 0xFFU);
-    uint8_t chA  = bit_reverse_8((uint8_t)((raw >> 8) & 0xFFU));
-    dst[i * 2]     = chA;
-    dst[i * 2 + 1] = chB;
-  }
-}
 
 static void DMA_HalfCplt(DMA_HandleTypeDef *hdma)
 {
   (void)hdma;
-  extract_channels(&dma_buf[0], out_buf[0], HALF_BUF_SIZE);
-  out_ready |= 0x01U;
+  dma_process_flags |= 0x01U;
 }
 
 static void DMA_CpltCallback(DMA_HandleTypeDef *hdma)
 {
   (void)hdma;
-  extract_channels(&dma_buf[HALF_BUF_SIZE], out_buf[1], HALF_BUF_SIZE);
-  out_ready |= 0x02U;
+  dma_process_flags |= 0x02U;
+}
+
+/* ========================================================================== */
+/*  Dual-channel extraction + decoder dispatch (called from main loop)        */
+/* ========================================================================== */
+
+static void process_half_buffer(const volatile uint32_t *src, uint32_t count)
+{
+  /* Split the 32-bit GPIOD IDR words into two 8-bit sample streams:
+   *   Channel A (1090 MHz): PD15..PD8 → bit-reversed to get correct ADC value
+   *   Channel B (978 MHz):  PD7..PD0  → straight mapping                    */
+  for (uint32_t i = 0; i < count; i++) {
+    uint32_t raw = src[i];
+    ch_b_buf[i] = (uint8_t)(raw & 0xFFU);
+    ch_a_buf[i] = bit_reverse_8((uint8_t)((raw >> 8) & 0xFFU));
+  }
+
+  /* Feed each channel to its decoder */
+  adsb1090_process(ch_a_buf, count);
+  uat978_process(ch_b_buf, count);
+}
+
+/* ========================================================================== */
+/*  USB CDC output formatting                                                 */
+/* ========================================================================== */
+
+static const char hex_lut[] = "0123456789ABCDEF";
+
+static void output_adsb_msg(const adsb_msg_t *m)
+{
+  /* Format: AVR hex line for raw compatibility, then decoded fields.
+   * Example: *8D4840D6202CC371C32CE0576098;\r\n
+   *          [1090] DF17 ICAO:4840D6 TC:4 CS:KLM1234\r\n */
+  static char line[256];
+  int pos = 0;
+
+  /* ---- Raw AVR hex line ---- */
+  line[pos++] = '*';
+  for (int i = 0; i < m->len; i++) {
+    line[pos++] = hex_lut[m->bytes[i] >> 4];
+    line[pos++] = hex_lut[m->bytes[i] & 0x0F];
+  }
+  line[pos++] = ';';
+  line[pos++] = '\r';
+  line[pos++] = '\n';
+
+  /* ---- Decoded summary line ---- */
+  if (m->fields_valid) {
+    pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                    "[1090] DF%u", m->df);
+
+    if (m->fields_valid & ADSB_VALID_ICAO)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " ICAO:%06lX", (unsigned long)m->icao);
+
+    if (m->fields_valid & ADSB_VALID_CALLSIGN)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " CS:%s", m->callsign);
+
+    if (m->fields_valid & ADSB_VALID_ALTITUDE)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " ALT:%ld", (long)m->altitude_ft);
+
+    if (m->fields_valid & ADSB_VALID_POSITION)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " CPR:%lu/%lu(%c)",
+                      (unsigned long)m->cpr_lat,
+                      (unsigned long)m->cpr_lon,
+                      m->cpr_odd ? 'O' : 'E');
+
+    if (m->fields_valid & ADSB_VALID_VELOCITY)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " SPD:%d HDG:%d VR:%d",
+                      m->groundspeed_kt, m->heading_deg, m->vert_rate_fpm);
+
+    line[pos++] = '\r';
+    line[pos++] = '\n';
+  }
+
+  CDC_Transmit_FS((uint8_t *)line, (uint16_t)pos);
+}
+
+static void output_uat_msg(const uat_msg_t *m)
+{
+  static char line[256];
+  int pos = 0;
+
+  /* Raw hex */
+  line[pos++] = '@';  /* '@' prefix distinguishes UAT from 1090 */
+  for (int i = 0; i < m->raw_len; i++) {
+    line[pos++] = hex_lut[m->raw[i] >> 4];
+    line[pos++] = hex_lut[m->raw[i] & 0x0F];
+  }
+  line[pos++] = ';';
+  line[pos++] = '\r';
+  line[pos++] = '\n';
+
+  /* Decoded summary */
+  if (m->fields_valid) {
+    pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                    "[978] UAT");
+
+    if (m->fields_valid & UAT_VALID_ICAO)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " ICAO:%06lX", (unsigned long)m->icao);
+
+    if (m->fields_valid & UAT_VALID_ALTITUDE)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " ALT:%ld", (long)m->altitude_ft);
+
+    if (m->fields_valid & UAT_VALID_POSITION)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " LAT:%ld LON:%ld",
+                      (long)m->lat_raw, (long)m->lon_raw);
+
+    if (m->fields_valid & UAT_VALID_VELOCITY)
+      pos += snprintf(&line[pos], sizeof(line) - (uint32_t)pos,
+                      " SPD:%u HDG:%u",
+                      m->groundspeed_kt, m->heading_deg);
+
+    line[pos++] = '\r';
+    line[pos++] = '\n';
+  }
+
+  CDC_Transmit_FS((uint8_t *)line, (uint16_t)pos);
 }
 
 /* USER CODE END 0 */
@@ -459,46 +600,108 @@ int main(void)
                     DMA_BUF_SIZE);
 
   __HAL_TIM_ENABLE_DMA(&htim2, TIM_DMA_UPDATE);
-  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);  /* 2 MHz clock on PA0 */
-
-  /* DAC test signal on PA4 — wire to MAX1195 INA+ to test without RF */
-  DAC1_Init_Direct();
+  HAL_TIM_PWM_Start(&htim2, TIM_CHANNEL_1);  /* 8 MHz clock on PA0 → MAX1195 ADC_CLK */
 
   /* RF front-end init */
   RF_GPIO_Init();
-  SI5351_Init();          /* 25 MHz reference clocks → ADF4351 REFIN */
-  ADF4351_Init(1);        /* PLL #1 → 1090 MHz LO for mixer #1 */
-  ADF4351_Init(2);        /* PLL #2 → 1090 MHz LO for mixer #2 */
+  SI5351_Init();                          /* 25 MHz refs + 8 MHz ADC clock      */
+  ADF4351_Init(1, adf4351_1090_regs);    /* PLL #1 → 1090 MHz LO (1090ES)      */
+  ADF4351_Init(2, adf4351_976_regs);     /* PLL #2 → 976 MHz LO (978 UAT, 2MHz IF) */
+
+  /* Initialise decoders */
+  adsb1090_init();
+  uat978_init();
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  static char tx_str[256];
-  static uint8_t sine_idx = 0;
+  static uint32_t dbg_tick      = 0;
+  static uint32_t msg_count_1090 = 0;
+  static uint32_t msg_count_978  = 0;
+  static uint32_t dma_overrun   = 0;  /* counts missed half-buffers */
+  static uint32_t loop_count    = 0;
+
+  /* One-shot startup banner */
+  {
+    const char *banner =
+      "\r\n===== ADS-B SDR v1.0 =====\r\n"
+      "  Ch A: 1090 MHz (Mode-S / ADS-B)\r\n"
+      "  Ch B:  978 MHz (UAT, 2 MHz IF)\r\n"
+      "  ADC:   8 MSPS  DMA buf: 8192\r\n"
+      "  Waiting for messages...\r\n\r\n";
+    CDC_Transmit_FS((uint8_t *)banner, (uint16_t)strlen(banner));
+    HAL_Delay(100);  /* let USB settle */
+  }
+
   while (1)
   {
-    /* Step DAC sine wave test signal */
-    DAC1->DHR12R1 = sine_lut[sine_idx];
-    sine_idx = (sine_idx + 1) & 63;
+    loop_count++;
 
-    uint32_t idr_now  = GPIOD->IDR;
-    uint32_t dma_word = dma_buf[0];
-    uint32_t tim_cnt  = TIM2->CNT;
+    /* ---- Process DMA half-buffers (deferred from ISR) ---- */
+    if (dma_process_flags & 0x01U) {
+      /* Check if we missed the previous flag (overrun) */
+      if (dma_process_flags & 0x02U)
+        dma_overrun++;
+      process_half_buffer(&dma_buf[0], HALF_BUF_SIZE);
+      dma_process_flags &= (uint8_t)~0x01U;
+    }
+    if (dma_process_flags & 0x02U) {
+      process_half_buffer(&dma_buf[HALF_BUF_SIZE], HALF_BUF_SIZE);
+      dma_process_flags &= (uint8_t)~0x02U;
+    }
 
-    int len = snprintf(tx_str, sizeof(tx_str),
-      "IDR=0x%04lX  DMA=0x%04lX  TIM2=%3lu  DAC=%4u | "
-      "A:%3u %3u %3u %3u  B:%3u %3u %3u %3u\r\n",
-      (unsigned long)(idr_now & 0xFFFF),
-      (unsigned long)(dma_word & 0xFFFF),
-      (unsigned long)tim_cnt,
-      (unsigned)sine_lut[sine_idx],
-      out_buf[0][0], out_buf[0][2], out_buf[0][4], out_buf[0][6],
-      out_buf[0][1], out_buf[0][3], out_buf[0][5], out_buf[0][7]);
+    /* ---- Output decoded 1090ES messages via USB CDC ---- */
+    {
+      adsb_msg_t am;
+      while (adsb1090_get_msg(&am)) {
+        output_adsb_msg(&am);
+        msg_count_1090++;
+      }
+    }
 
-    CDC_Transmit_FS((uint8_t *)tx_str, (uint16_t)len);
+    /* ---- Output decoded 978 UAT messages via USB CDC ---- */
+    {
+      uat_msg_t um;
+      while (uat978_get_msg(&um)) {
+        output_uat_msg(&um);
+        msg_count_978++;
+      }
+    }
 
-    HAL_Delay(200);
+    /* ---- Debug status line — once per second ---- */
+    if (HAL_GetTick() - dbg_tick >= 1000U) {
+      dbg_tick = HAL_GetTick();
+
+      /* Compute min/max over a slice to show signal variation */
+      uint8_t a_min = 255, a_max = 0, b_min = 255, b_max = 0;
+      for (uint32_t k = 0; k < 512 && k < HALF_BUF_SIZE; k++) {
+        if (ch_a_buf[k] < a_min) a_min = ch_a_buf[k];
+        if (ch_a_buf[k] > a_max) a_max = ch_a_buf[k];
+        if (ch_b_buf[k] < b_min) b_min = ch_b_buf[k];
+        if (ch_b_buf[k] > b_max) b_max = ch_b_buf[k];
+      }
+
+      static char dbg[512];
+      int n = snprintf(dbg, sizeof(dbg),
+        "[DBG] t=%lus  loops=%lu  overrun=%lu\r\n"
+        "  ChA(1090): DC=%3u  range=[%3u..%3u]\r\n"
+        "  ChB(978):  DC=%3u  range=[%3u..%3u]\r\n"
+        "  Msgs: 1090=%lu  978=%lu\r\n\r\n",
+        (unsigned long)(dbg_tick / 1000U),
+        (unsigned long)loop_count,
+        (unsigned long)dma_overrun,
+        ch_a_buf[0], a_min, a_max,
+        ch_b_buf[0], b_min, b_max,
+        (unsigned long)msg_count_1090,
+        (unsigned long)msg_count_978);
+
+      CDC_Transmit_FS((uint8_t *)dbg, (uint16_t)n);
+
+      /* Toggle LED1 as heartbeat */
+      HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_7);
+    }
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -553,24 +756,6 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 
 /**
-  * @brief DAC1 CH1 on PA4 — test signal (direct register access)
-  */
-static void DAC1_Init_Direct(void)
-{
-  GPIO_InitTypeDef g = {0};
-
-  __HAL_RCC_DAC12_CLK_ENABLE();
-
-  g.Pin  = GPIO_PIN_4;
-  g.Mode = GPIO_MODE_ANALOG;
-  g.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOA, &g);
-
-  DAC1->CR = DAC_CR_EN1;
-  DAC1->DHR12R1 = 2048;
-}
-
-/**
   * @brief DMA1 Stream0 init — DMAMUX routed to TIM2_UP
   */
 static void MX_DMA_Init(void)
@@ -596,7 +781,7 @@ static void MX_DMA_Init(void)
 }
 
 /**
-  * @brief TIM2 — 2 MHz PWM on CH1 (PA0), TRGO on Update
+  * @brief TIM2 — 8 MHz PWM on CH1 (PA0), TRGO on Update → DMA trigger
   */
 static void MX_TIM2_Init(void)
 {
@@ -617,7 +802,7 @@ static void MX_TIM2_Init(void)
   htim2.Instance               = TIM2;
   htim2.Init.Prescaler         = 0;
   htim2.Init.CounterMode       = TIM_COUNTERMODE_UP;
-  htim2.Init.Period            = 119;       /* 240 MHz / 120 = 2 MHz */
+  htim2.Init.Period            = 29;        /* 240 MHz / 30 = 8 MHz */
   htim2.Init.ClockDivision     = TIM_CLOCKDIVISION_DIV1;
   htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
 
@@ -632,7 +817,7 @@ static void MX_TIM2_Init(void)
   HAL_TIMEx_MasterConfigSynchronization(&htim2, &sMasterConfig);
 
   sConfigOC.OCMode     = TIM_OCMODE_PWM1;
-  sConfigOC.Pulse      = 60;
+  sConfigOC.Pulse      = 15;           /* 50% duty cycle (15/30) */
   sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
   sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
 

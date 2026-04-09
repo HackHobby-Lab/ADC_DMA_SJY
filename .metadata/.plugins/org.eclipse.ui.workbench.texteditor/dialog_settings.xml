@@ -3,6 +3,7 @@
 	<item key="hasShownOverlayPopupBefore" value="true"/>
 	<item key="replaceBarOpen" value="false"/>
 	<list key="searchhistory">
+		<item value="process_half_buffer"/>
 		<item value="CDC_Receive_FS"/>
 	</list>
 </section>
